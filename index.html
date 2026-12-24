@@ -1,1125 +1,603 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Lucky Darbar Gym - 90-Day Progressive Overload Tracker</title>
   <meta name="theme-color" content="#0b0f19" />
-  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Lucky Darbar" />
-  <!-- Crazy Gold Crown + Dumbbell App Icon for Home Screen & PWA -->
-  <link rel="icon" type="image/svg+xml" href='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 512 512%22%3E%3Cdefs%3E%3ClinearGradient id=%22bg%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%25%22 stop-color=%22%23111827%22/%3E%3Cstop offset=%22100%25%22 stop-color=%22%230b0f19%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22gold%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%25%22 stop-color=%22%23fde047%22/%3E%3Cstop offset=%2250%25%22 stop-color=%22%23f59e0b%22/%3E%3Cstop offset=%22100%25%22 stop-color=%22%23ea580c%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%22512%22 height=%22512%22 rx=%22112%22 fill=%22url(%23bg)%22 stroke=%22url(%23gold)%22 stroke-width=%2218%22/%3E%3Ccircle cx=%22256%22 cy=%22256%22 r=%22195%22 fill=%22none%22 stroke=%22%23f59e0b%22 stroke-opacity=%220.22%22 stroke-width=%226%22 stroke-dasharray=%2218 14%22/%3E%3Cpath d=%22M165 180 L195 112 L256 156 L317 112 L347 180 Z%22 fill=%22url(%23gold)%22/%3E%3Crect x=%2298%22 y=%22238%22 width=%22316%22 height=%2228%22 rx=%2214%22 fill=%22url(%23gold)%22/%3E%3Crect x=%22126%22 y=%22194%22 width=%2244%22 height=%22116%22 rx=%2216%22 fill=%22%23f59e0b%22/%3E%3Crect x=%22342%22 y=%22194%22 width=%2244%22 height=%22116%22 rx=%2216%22 fill=%22%23f59e0b%22/%3E%3Crect x=%2286%22 y=%22214%22 width=%2228%22 height=%2276%22 rx=%2212%22 fill=%22%23fbbf24%22/%3E%3Crect x=%22398%22 y=%22214%22 width=%2228%22 height=%2276%22 rx=%2212%22 fill=%22%23fbbf24%22/%3E%3Ctext x=%22256%22 y=%22388%22 text-anchor=%22middle%22 font-family=%22Arial,sans-serif%22 font-size=%2284%22 font-weight=%22900%22 fill=%22url(%23gold)%22 letter-spacing=%226%22%3ELD%3C/text%3E%3Ctext x=%22256%22 y=%22432%22 text-anchor=%22middle%22 font-family=%22Arial,sans-serif%22 font-size=%2230%22 font-weight=%22800%22 fill=%22%23e5e7eb%22 letter-spacing=%225%22%3E90 DAYS%3C/text%3E%3C/svg%3E' />
-  <link rel="apple-touch-icon" href='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 512 512%22%3E%3Cdefs%3E%3ClinearGradient id=%22bg%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%25%22 stop-color=%22%23111827%22/%3E%3Cstop offset=%22100%25%22 stop-color=%22%230b0f19%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22gold%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%25%22 stop-color=%22%23fde047%22/%3E%3Cstop offset=%2250%25%22 stop-color=%22%23f59e0b%22/%3E%3Cstop offset=%22100%25%22 stop-color=%22%23ea580c%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%22512%22 height=%22512%22 rx=%22112%22 fill=%22url(%23bg)%22 stroke=%22url(%23gold)%22 stroke-width=%2218%22/%3E%3Cpath d=%22M165 180 L195 112 L256 156 L317 112 L347 180 Z%22 fill=%22url(%23gold)%22/%3E%3Crect x=%2298%22 y=%22238%22 width=%22316%22 height=%2228%22 rx=%2214%22 fill=%22url(%23gold)%22/%3E%3Crect x=%22126%22 y=%22194%22 width=%2244%22 height=%22116%22 rx=%2216%22 fill=%22%23f59e0b%22/%3E%3Crect x=%22342%22 y=%22194%22 width=%2244%22 height=%22116%22 rx=%2216%22 fill=%22%23f59e0b%22/%3E%3Crect x=%2286%22 y=%22214%22 width=%2228%22 height=%2276%22 rx=%2212%22 fill=%22%23fbbf24%22/%3E%3Crect x=%22398%22 y=%22214%22 width=%2228%22 height=%2276%22 rx=%2212%22 fill=%22%23fbbf24%22/%3E%3Ctext x=%22256%22 y=%22388%22 text-anchor=%22middle%22 font-family=%22Arial,sans-serif%22 font-size=%2284%22 font-weight=%22900%22 fill=%22url(%23gold)%22 letter-spacing=%226%22%3ELD%3C/text%3E%3Ctext x=%22256%22 y=%22432%22 text-anchor=%22middle%22 font-family=%22Arial,sans-serif%22 font-size=%2230%22 font-weight=%22800%22 fill=%22%23e5e7eb%22 letter-spacing=%225%22%3E90 DAYS%3C/text%3E%3C/svg%3E' />
-  <link rel="manifest" href='data:application/manifest+json,{"name":"Lucky Darbar • 90-Day Tracker","short_name":"Lucky Darbar","start_url":".","scope":".","display":"standalone","orientation":"portrait","background_color":"#0b0f19","theme_color":"#f59e0b","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 512 512%27%3E%3Cdefs%3E%3ClinearGradient id=%27bg%27 x1=%270%27 y1=%270%27 x2=%271%27 y2=%271%27%3E%3Cstop offset=%270%25%27 stop-color=%27%23111827%27/%3E%3Cstop offset=%27100%25%27 stop-color=%27%230b0f19%27/%3E%3C/linearGradient%3E%3ClinearGradient id=%27gold%27 x1=%270%27 y1=%270%27 x2=%271%27 y2=%271%27%3E%3Cstop offset=%270%25%27 stop-color=%27%23fde047%27/%3E%3Cstop offset=%2750%25%27 stop-color=%27%23f59e0b%27/%3E%3Cstop offset=%27100%25%27 stop-color=%27%23ea580c%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%27512%27 height=%27512%27 rx=%27112%27 fill=%27url(%23bg)%27 stroke=%27url(%23gold)%27 stroke-width=%2718%27/%3E%3Cpath d=%27M165 180 L195 112 L256 156 L317 112 L347 180 Z%27 fill=%27url(%23gold)%27/%3E%3Crect x=%2798%27 y=%27238%27 width=%27316%27 height=%2728%27 rx=%2714%27 fill=%27url(%23gold)%27/%3E%3Crect x=%27126%27 y=%27194%27 width=%2744%27 height=%27116%27 rx=%2716%27 fill=%27%23f59e0b%27/%3E%3Crect x=%27342%27 y=%27194%27 width=%2744%27 height=%27116%27 rx=%2716%27 fill=%27%23f59e0b%27/%3E%3Crect x=%2786%27 y=%27214%27 width=%2728%27 height=%2776%27 rx=%2712%27 fill=%27%23fbbf24%27/%3E%3Crect x=%27398%27 y=%27214%27 width=%2728%27 height=%2776%27 rx=%2712%27 fill=%27%23fbbf24%27/%3E%3Ctext x=%27256%27 y=%27388%27 text-anchor=%27middle%27 font-family=%27Arial,sans-serif%27 font-size=%2784%27 font-weight=%27900%27 fill=%27url(%23gold)%27 letter-spacing=%276%27%3ELD%3C/text%3E%3Ctext x=%27256%27 y=%27432%27 text-anchor=%27middle%27 font-family=%27Arial,sans-serif%27 font-size=%2730%27 font-weight=%27800%27 fill=%27%23e5e7eb%27 letter-spacing=%275%27%3E90 DAYS%3C/text%3E%3C/svg%3E","sizes":"192x192 512x512","type":"image/svg+xml","purpose":"any maskable"}]}' />
-  <title>Lucky Darbar • 90-Day Tracker</title>
+  <link rel="manifest" href="./manifest.json" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       theme: {
-        extend: { fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] } },
-      },
+        extend: {
+          colors: {
+            brand: { 400: '#a78bfa', 500: '#8b5cf6', 600: '#7c3aed' },
+            accent: { 400: '#f472b6', 500: '#ec4899', 600: '#db2777' }
+          }
+        }
+      }
     };
   </script>
+  <script>
+    // Service Worker Registration (PWA - App Mode ke liye)
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js')
+          .then(reg => console.log('SW Registered:', reg.scope))
+          .catch(err => console.log('SW Error:', err));
+      });
+    }
+  </script>
   <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
+      margin: 0;
+      min-height: 100vh;
       background-color: #0b0f19;
       background-image:
-        radial-gradient(circle at 20% 0%, rgba(245, 158, 11, 0.16), transparent 42%),
-        radial-gradient(circle at 85% 100%, rgba(245, 158, 11, 0.10), transparent 45%);
-      color: #f3f4f6;
-      font-family: 'Inter', system-ui, sans-serif;
-      -webkit-tap-highlight-color: transparent;
-    }
-    /* Custom full-screen wallpaper layer behind the app */
-    #app-bg-layer {
-      position: fixed;
-      inset: 0;
-      z-index: -2;
+        linear-gradient(to bottom, rgba(11, 15, 25, 0.72), rgba(11, 15, 25, 0.94)),
+        url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1400&auto=format&fit=crop');
       background-size: cover;
       background-position: center;
-      background-repeat: no-repeat;
-      transition: background-image 0.35s ease;
+      background-attachment: fixed;
+      color: #f3f4f6;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
     }
-    /* Dark readability overlay so text always stays sharp */
-    #app-bg-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      background: linear-gradient(180deg, rgba(11, 15, 25, 0.78) 0%, rgba(11, 15, 25, 0.88) 100%);
-      backdrop-filter: blur(2px);
-      -webkit-backdrop-filter: blur(2px);
+    .glass {
+      background: rgba(17, 24, 39, 0.62);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
     }
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    .tab-view { display: none; animation: fadeUp 0.2s ease-out forwards; }
-    .tab-view.active { display: block; }
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
+    .glass-soft {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
     }
-    .accordion-content { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.25s ease-out; }
-    .accordion-content.open { grid-template-rows: 1fr; }
-    .accordion-inner { overflow: hidden; }
-    .card-dark {
-      background-color: rgba(17, 24, 39, 0.78);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+    .nav-btn.active {
+      background: linear-gradient(135deg, #8b5cf6, #ec4899);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 4px 16px rgba(139, 92, 246, 0.45);
     }
-    @keyframes toastSlide {
-      from { opacity: 0; transform: translateY(-10px); }
-      to { opacity: 1; transform: translateY(0); }
+    .day-cell.done {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #fff;
+      border-color: #34d399;
     }
-    .toast-item { animation: toastSlide 0.22s ease-out forwards; }
+    .day-cell.today {
+      outline: 2px solid #ec4899;
+      outline-offset: 1px;
+    }
+    ::-webkit-scrollbar { width: 4px; height: 4px; }
+    ::-webkit-scrollbar-thumb { background: rgba(139, 92, 246, 0.5); border-radius: 99px; }
   </style>
 </head>
-<body class="min-h-screen bg-[#0b0f19] text-gray-100 antialiased selection:bg-amber-500 selection:text-slate-950">
-  <!-- Background Wallpaper & Readability Overlay -->
-  <div id="app-bg-layer"></div>
-  <div id="app-bg-overlay"></div>
+<body class="pb-28">
 
-  <div class="w-full max-w-lg mx-auto min-h-screen flex flex-col px-4 pt-4 pb-28">
-    <!-- Persistent Header -->
-    <header class="card-dark rounded-2xl p-4 shadow-xl shadow-black/40 mb-4">
-      <div class="flex items-center justify-between gap-3">
-        <div class="flex items-center gap-3">
-          <div class="w-11 h-11 rounded-xl bg-amber-500/15 border border-amber-500/40 flex items-center justify-center shrink-0">
-            <svg class="w-6 h-6 text-amber-500" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M6.5 6.5h-2a1 1 0 00-1 1v9a1 1 0 001 1h2m11-11h2a1 1 0 011 1v9a1 1 0 01-1 1h-2M6.5 12h11M8 4v16m8-16v16" />
-            </svg>
-          </div>
+  <!-- TOP HEADER -->
+  <header class="glass sticky top-0 z-40 px-4 py-3 border-b border-white/10">
+    <div class="max-w-md mx-auto flex items-center justify-between gap-2">
+      <div>
+        <h1 class="text-lg font-extrabold tracking-wide bg-gradient-to-r from-violet-400 via-fuchsia-400 to-pink-400 bg-clip-text text-transparent">
+          LUCKY DARBAR GYM
+        </h1>
+        <p class="text-[11px] text-gray-300">5:00 PM Evening Session • 90-Day Challenge</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="installAppBtn" class="hidden px-2.5 py-1 rounded-full text-[11px] font-bold bg-gradient-to-r from-emerald-500 to-teal-500 text-white shadow">
+          ⬇ Install App
+        </button>
+        <span id="headerStreak" class="text-xs font-bold px-2.5 py-1 rounded-full bg-violet-600/40 border border-violet-400/40">
+          Day 1/90
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-md mx-auto p-4 space-y-4">
+
+    <!-- MOTIVATIONAL QUOTE CARD -->
+    <section class="glass rounded-2xl p-3.5 text-center relative overflow-hidden">
+      <p class="text-[10px] uppercase tracking-widest text-violet-300 font-semibold mb-1">Daily Motivation</p>
+      <p id="dailyQuote" class="text-sm font-medium text-pink-100 leading-snug">
+        "मेहनत इतनी खामोशी से करो कि कामयाबी शोर मचा दे!"
+      </p>
+    </section>
+
+    <!-- QUICK STATS BAR -->
+    <section class="grid grid-cols-3 gap-2.5">
+      <div class="glass rounded-2xl p-3 text-center">
+        <p class="text-[10px] text-gray-400 uppercase">Total Sets</p>
+        <p id="statTotalSets" class="text-lg font-extrabold text-violet-300">0</p>
+      </div>
+      <div class="glass rounded-2xl p-3 text-center">
+        <p class="text-[10px] text-gray-400 uppercase">Diet Today</p>
+        <p id="statDietPct" class="text-lg font-extrabold text-emerald-300">0%</p>
+      </div>
+      <div class="glass rounded-2xl p-3 text-center">
+        <p class="text-[10px] text-gray-400 uppercase">Days Done</p>
+        <p id="statDaysDone" class="text-lg font-extrabold text-pink-300">0</p>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 1: WORKOUT ==================== -->
+    <section id="tab-workout" class="space-y-4">
+
+      <!-- Add Exercise Form -->
+      <div class="glass rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="font-bold text-base">Log Set (प्रोग्रेसिव ओवरलोड)</h2>
+          <input type="date" id="workoutDate" class="bg-black/40 border border-white/20 rounded-lg px-2 py-1 text-xs text-white" />
+        </div>
+
+        <select id="quickExercise" onchange="fillQuickEx(this.value)" class="w-full bg-black/40 border border-white/20 rounded-xl px-3 py-2 text-xs text-gray-200">
+          <option value="">-- Quick Pick Exercise (Optional) --</option>
+          <option value="Squat (Barbell)">Squat (Barbell)</option>
+          <option value="Lat Pulldown">Lat Pulldown</option>
+          <option value="Pull-Ups">Pull-Ups</option>
+          <option value="Bench Press">Bench Press</option>
+          <option value="Incline Dumbbell Press">Incline Dumbbell Press</option>
+          <option value="Overhead Shoulder Press">Overhead Shoulder Press</option>
+          <option value="Bicep Curls">Bicep Curls</option>
+          <option value="Tricep Pushdown">Tricep Pushdown</option>
+          <option value="Plank / Abs">Plank / Abs</option>
+        </select>
+
+        <input id="exName" type="text" placeholder="Exercise name likhein..." class="w-full bg-black/40 border border-white/20 rounded-xl px-3 py-2.5 text-sm text-white placeholder-gray-400" />
+
+        <div class="grid grid-cols-3 gap-2">
+          <input id="exWeight" type="number" step="0.5" placeholder="Weight (kg)" class="bg-black/40 border border-white/20 rounded-xl px-3 py-2 text-sm text-white placeholder-gray-400" />
+          <input id="exReps" type="number" placeholder="Reps" class="bg-black/40 border border-white/20 rounded-xl px-3 py-2 text-sm text-white placeholder-gray-400" />
+          <input id="exSets" type="number" value="1" min="1" placeholder="Sets" class="bg-black/40 border border-white/20 rounded-xl px-3 py-2 text-sm text-white placeholder-gray-400" />
+        </div>
+
+        <input id="exNote" type="text" placeholder="Note (e.g. PR, form tight, drop set...)" class="w-full bg-black/40 border border-white/20 rounded-xl px-3 py-2 text-xs text-white placeholder-gray-400" />
+
+        <button onclick="addWorkout()" class="w-full py-2.5 rounded-xl font-bold text-sm bg-gradient-to-r from-violet-600 to-pink-600 active:scale-[0.98] transition shadow-lg">
+          + Save Workout Set
+        </button>
+      </div>
+
+      <!-- Anti-Cheat Rest Timer -->
+      <div class="glass rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
           <div>
-            <h1 class="text-lg font-extrabold tracking-tight text-white leading-tight">
-              LUCKY <span class="text-amber-500">DARBAR</span>
-            </h1>
-            <p class="text-[11px] font-medium text-gray-400">90-Day Challenge • Photo Safe</p>
+            <p class="text-[11px] text-gray-300 uppercase tracking-wide">Rest Timer (Anti-Cheat)</p>
+            <p id="timerDisplay" class="text-3xl font-mono font-extrabold text-violet-300">01:30</p>
+          </div>
+          <div class="flex flex-wrap justify-end gap-1.5">
+            <button onclick="startTimer(60)" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold">60s</button>
+            <button onclick="startTimer(90)" class="px-2.5 py-1.5 rounded-lg bg-violet-600/80 text-xs font-semibold">90s</button>
+            <button onclick="startTimer(120)" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold">2m</button>
+            <button onclick="resetTimer()" class="px-2.5 py-1.5 rounded-lg bg-red-500/30 text-red-200 text-xs font-semibold">Stop</button>
           </div>
         </div>
-        <div class="text-right">
-          <div id="live-clock" class="text-sm font-extrabold tabular-nums text-amber-400">00:00:00 AM</div>
-          <div id="live-date" class="text-[10px] font-medium text-gray-400">Loading...</div>
+        <div class="w-full bg-white/10 h-1.5 rounded-full overflow-hidden">
+          <div id="timerBar" class="h-full bg-gradient-to-r from-violet-500 to-pink-500 transition-all duration-1000" style="width: 100%"></div>
         </div>
       </div>
-    </header>
 
-    <!-- TAB 1: HOME -->
-    <main id="view-home" class="tab-view active space-y-4">
-      <section class="card-dark rounded-2xl p-4 shadow-xl shadow-black/30">
-        <div class="flex items-center justify-between gap-3">
-          <div>
-            <p class="text-[10px] font-bold uppercase tracking-wider text-amber-400">Gym Time: 5:00 PM</p>
-            <h2 id="beast-timer-text" class="text-xl font-extrabold text-white tabular-nums mt-0.5">00:00:00</h2>
-          </div>
-          <button id="beast-action-btn" type="button" onclick="switchTab('workout')" class="px-4 py-2.5 rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-400 text-xs font-extrabold transition-all active:scale-95 shrink-0">
-            Aaj Ka Workout
-          </button>
-        </div>
-      </section>
-
-      <section class="card-dark rounded-2xl p-4 shadow-xl shadow-black/30 space-y-4">
+      <!-- Daily Selfie Check-in -->
+      <div class="glass rounded-2xl p-4 space-y-2.5">
         <div class="flex items-center justify-between">
-          <div>
-            <p class="text-[11px] font-semibold text-gray-400">Day <span id="home-day-num" class="text-amber-400 font-bold">1</span> / 90</p>
-            <h2 class="text-base font-extrabold text-white">Aaj Ki Progress</h2>
-          </div>
-          <span id="home-lock-badge" class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-amber-500/15 text-amber-400 border border-amber-500/30">Pending</span>
+          <h3 class="text-sm font-bold">Daily Gym Selfie Check-in</h3>
+          <span id="selfieBadge" class="text-[10px] px-2 py-0.5 rounded-full bg-white/10 text-gray-300">Pending</span>
         </div>
+        <p class="text-[11px] text-gray-400">Aaj ke 5:00 PM workout ka proof save karein.</p>
+        <input type="file" id="selfieInput" accept="image/*" capture="user" onchange="saveSelfie(event)"
+          class="w-full text-xs text-gray-300 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-pink-600 file:text-white file:font-semibold" />
+        <img id="selfiePreview" class="hidden w-full h-40 object-cover rounded-xl border border-white/15" alt="Today selfie" />
+      </div>
 
-        <div class="grid grid-cols-2 gap-2.5">
-          <div class="rounded-xl bg-[#0b0f19] border border-gray-800 p-3">
-            <div class="flex justify-between text-[11px] font-bold mb-1.5">
-              <span class="text-gray-300">Post-Gym Proof</span>
-              <span id="stat-workout-text" class="text-amber-400 tabular-nums">0/1</span>
-            </div>
-            <div class="h-2 rounded-full bg-gray-800 overflow-hidden"><div id="stat-workout-bar" class="h-full bg-amber-500 transition-all duration-300" style="width:0%"></div></div>
-          </div>
-          <div class="rounded-xl bg-[#0b0f19] border border-gray-800 p-3">
-            <div class="flex justify-between text-[11px] font-bold mb-1.5">
-              <span class="text-gray-300">Creatine Proof</span>
-              <span id="stat-creatine-text" class="text-amber-400">0/1</span>
-            </div>
-            <div class="h-2 rounded-full bg-gray-800 overflow-hidden"><div id="stat-creatine-bar" class="h-full bg-emerald-500 transition-all duration-300" style="width:0%"></div></div>
-          </div>
-          <div class="rounded-xl bg-[#0b0f19] border border-gray-800 p-3">
-            <div class="flex justify-between text-[11px] font-bold mb-1.5">
-              <span class="text-gray-300">Paani</span>
-              <span id="stat-water-text" class="text-amber-400 tabular-nums">0/4 L</span>
-            </div>
-            <div class="h-2 rounded-full bg-gray-800 overflow-hidden"><div id="stat-water-bar" class="h-full bg-sky-500 transition-all duration-300" style="width:0%"></div></div>
-          </div>
-          <div class="rounded-xl bg-[#0b0f19] border border-gray-800 p-3">
-            <div class="flex justify-between text-[11px] font-bold mb-1.5">
-              <span class="text-gray-300">Protein</span>
-              <span id="stat-protein-text" class="text-amber-400 tabular-nums">0/120g</span>
-            </div>
-            <div class="h-2 rounded-full bg-gray-800 overflow-hidden"><div id="stat-protein-bar" class="h-full bg-amber-400 transition-all duration-300" style="width:0%"></div></div>
-          </div>
+      <!-- Workout Logs List -->
+      <div class="glass rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-bold">Workout History</h3>
+          <button onclick="clearOldWorkouts()" class="text-[11px] text-red-300 hover:underline">Clear All</button>
         </div>
+        <div id="workoutList" class="space-y-2 max-h-80 overflow-y-auto pr-1"></div>
+      </div>
+    </section>
 
-        <button id="lock-today-btn" type="button" class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-400 disabled:bg-gray-800 disabled:text-gray-500 disabled:cursor-not-allowed text-slate-950 font-extrabold text-xs transition-all active:scale-[0.99]">
-          Aaj Ka Din Lock Karo
+    <!-- ==================== TAB 2: DIET ==================== -->
+    <section id="tab-diet" class="space-y-4 hidden">
+      <div class="glass rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="font-bold text-base">Daily High-Protein Diet</h2>
+          <span id="dietProgressText" class="text-xs font-bold text-emerald-300">0/8 Done</span>
+        </div>
+        <div class="w-full bg-white/10 h-2 rounded-full overflow-hidden">
+          <div id="dietProgressBar" class="h-full bg-gradient-to-r from-emerald-400 to-teal-500 transition-all" style="width: 0%"></div>
+        </div>
+        <div id="dietList" class="space-y-2 text-sm"></div>
+      </div>
+
+      <div class="glass rounded-2xl p-4 space-y-2.5">
+        <h3 class="text-sm font-bold">Add Custom Meal / Protein</h3>
+        <div class="flex gap-2">
+          <input id="customMealInput" type="text" placeholder="e.g. Chicken 200g / Whey..." class="flex-1 bg-black/40 border border-white/20 rounded-xl px-3 py-2 text-xs text-white placeholder-gray-400" />
+          <button onclick="addCustomMeal()" class="px-3.5 py-2 rounded-xl bg-emerald-600 text-xs font-bold">+ Add</button>
+        </div>
+      </div>
+
+      <div class="glass rounded-2xl p-4 space-y-2">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-bold">Water Intake (Target: 4 Liter)</h3>
+          <span id="waterCountText" class="text-xs font-bold text-sky-300">0 / 8 Glass</span>
+        </div>
+        <div class="flex gap-2">
+          <button onclick="updateWater(-1)" class="flex-1 py-2 rounded-xl glass-soft text-xs font-bold">- 1 Glass</button>
+          <button onclick="updateWater(1)" class="flex-1 py-2 rounded-xl bg-sky-600/80 text-xs font-bold">+ 1 Glass (500ml)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: MUSIC ==================== -->
+    <section id="tab-music" class="space-y-4 hidden">
+      <div class="glass rounded-2xl p-4 space-y-3">
+        <h2 class="font-bold text-base">Custom Gym Music (YouTube)</h2>
+        <p class="text-[11px] text-gray-300">Ek-ek pasandida gaane ka YouTube link paste karke apni playlist banayein.</p>
+        <input id="songTitle" type="text" placeholder="Song Name (e.g. Beast Mode)" class="w-full bg-black/40 border border-white/20 rounded-xl px-3 py-2.5 text-sm text-white placeholder-gray-400" />
+        <input id="songUrl" type="url" placeholder="Paste YouTube link here..." class="w-full bg-black/40 border border-white/20 rounded-xl px-3 py-2.5 text-sm text-white placeholder-gray-400" />
+        <button onclick="addSong()" class="w-full py-2.5 rounded-xl font-bold text-sm bg-gradient-to-r from-pink-600 to-violet-600 active:scale-[0.98] transition">
+          + Add Song to Playlist
         </button>
-      </section>
+      </div>
 
-      <section class="card-dark rounded-2xl p-4 shadow-xl shadow-black/30 space-y-3">
-        <div class="flex items-center justify-between">
-          <h2 class="text-sm font-extrabold text-white">Weight Tracker</h2>
-          <span class="text-xs font-bold text-amber-400">Abhi: <span id="current-weight-display">76</span> kg</span>
-        </div>
-        <div class="flex items-center gap-2">
-          <input id="weight-input" type="number" step="0.1" min="30" max="200" value="76" class="flex-1 px-3 py-2.5 rounded-xl bg-[#0b0f19] border border-gray-700 focus:border-amber-500 focus:outline-none text-xs font-bold text-white" />
-          <button id="save-weight-btn" type="button" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold active:scale-95 shrink-0">Save Weight</button>
-        </div>
-        <div id="weight-history-list" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5"></div>
-      </section>
+      <div id="playerContainer" class="glass rounded-2xl p-2.5 hidden space-y-2">
+        <p id="nowPlayingTitle" class="text-xs font-bold text-pink-300 px-1">Now Playing...</p>
+        <iframe id="ytPlayer" class="w-full h-52 rounded-xl" src="" frameborder="0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+      </div>
 
-      <section class="grid grid-cols-2 gap-2.5">
-        <button id="make-poster-btn" type="button" class="card-dark hover:border-amber-500/50 rounded-2xl p-3.5 text-left transition-all active:scale-95">
-          <div class="text-amber-400 text-lg mb-1">🎬</div>
-          <div class="text-xs font-extrabold text-white">Story / Reel Poster</div>
-          <div class="text-[10px] text-gray-400 mt-0.5">1080×1920 Download</div>
-        </button>
-        <button id="backup-btn" type="button" class="card-dark hover:border-emerald-500/50 rounded-2xl p-3.5 text-left transition-all active:scale-95">
-          <div class="text-emerald-400 text-lg mb-1">💾</div>
-          <div class="text-xs font-extrabold text-white">Backup &amp; Drive Save</div>
-          <div class="text-[10px] text-gray-400 mt-0.5">JSON Export Safe</div>
-        </button>
-      </section>
+      <div class="glass rounded-2xl p-4 space-y-2">
+        <h3 class="text-sm font-bold">My Songs</h3>
+        <div id="songList" class="space-y-2 max-h-72 overflow-y-auto pr-1"></div>
+      </div>
+    </section>
 
-      <section class="card-dark rounded-2xl p-4 shadow-xl shadow-black/30 space-y-3">
-        <div class="flex items-center justify-between gap-2">
-          <div>
-            <h2 class="text-sm font-extrabold text-white">Meri Progress Gallery</h2>
-            <p class="text-[10px] text-gray-400">IndexedDB Safe • Auto-delete band</p>
-          </div>
-          <span id="gallery-count-pill" class="px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-400 text-[10px] font-bold">0 Photos</span>
-        </div>
-        <div id="gallery-filter-pills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
-        <div id="progress-gallery-grid" class="grid grid-cols-3 gap-2"></div>
-      </section>
-
-      <section class="card-dark rounded-2xl p-4 shadow-xl shadow-black/30 space-y-3">
+    <!-- ==================== TAB 4: 90-DAY TRACKER ==================== -->
+    <section id="tab-tracker" class="space-y-4 hidden">
+      <div class="glass rounded-2xl p-4 space-y-3">
         <div class="flex items-center justify-between">
           <div>
-            <h2 class="text-sm font-extrabold text-white">90-Day Calendar</h2>
-            <p id="cal-month-label" class="text-[11px] font-semibold text-amber-400">December 2026</p>
+            <h2 class="font-bold text-base">90-Day Challenge Grid</h2>
+            <p class="text-[11px] text-gray-400">Har din complete karke box par tap karein.</p>
           </div>
-          <span class="px-2.5 py-1 rounded-xl bg-[#0b0f19] border border-gray-800 text-[11px] font-bold text-gray-200 tabular-nums">
-            <span id="cal-locked-count" class="text-amber-400">0</span> Locked
-          </span>
+          <span id="gridDoneCount" class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-600/30 text-emerald-300">0 / 90</span>
         </div>
-        <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-semibold uppercase text-gray-500">
-          <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+        <div id="ninetyDayGrid" class="grid grid-cols-6 gap-2"></div>
+      </div>
+
+      <div class="glass rounded-2xl p-4 space-y-2.5">
+        <h3 class="text-sm font-bold">Backup & Reset</h3>
+        <div class="flex gap-2">
+          <button onclick="exportData()" class="flex-1 py-2 rounded-xl bg-violet-600/70 text-xs font-bold">⬇ Export Data</button>
+          <button onclick="resetAllData()" class="flex-1 py-2 rounded-xl bg-red-600/40 text-red-200 text-xs font-bold">Reset All</button>
         </div>
-        <div id="calendar-grid" class="grid grid-cols-7 gap-1"></div>
-      </section>
+      </div>
+    </section>
 
-      <!-- Custom Background Photo Card -->
-      <section class="card-dark rounded-2xl p-4 shadow-xl shadow-black/30 flex items-center justify-between gap-3">
-        <div class="min-w-0">
-          <h2 class="text-sm font-extrabold text-white">App Background Photo</h2>
-          <p class="text-[10px] text-gray-400">Apni photo piche wallpaper me lagao</p>
-        </div>
-        <div class="flex items-center gap-2 shrink-0">
-          <label class="px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-[11px] font-extrabold cursor-pointer active:scale-95 transition-transform">
-            Photo Chuno
-            <input id="bg-photo-input" type="file" accept="image/*" class="hidden" />
-          </label>
-          <button id="bg-reset-btn" type="button" class="px-3 py-2 rounded-xl bg-gray-800/90 hover:bg-gray-700 text-gray-200 text-[11px] font-bold active:scale-95 transition-transform">
-            Reset
-          </button>
-        </div>
-      </section>
+  </main>
 
-      <footer class="text-center text-[11px] text-gray-500 pt-1 pb-4">© 2026 Lucky Darbar • Built for Consistency</footer>
-    </main>
-
-    <!-- TAB 2: WORKOUT -->
-    <main id="view-workout" class="tab-view space-y-4">
-      <section class="card-dark rounded-2xl p-4 shadow-xl shadow-black/30">
-        <div class="flex items-center justify-between gap-2">
-          <div>
-            <p class="text-[10px] font-bold uppercase tracking-wider text-amber-400">Rest Timer</p>
-            <h2 id="rest-timer-display" class="text-2xl font-extrabold text-white tabular-nums">00:00</h2>
-          </div>
-          <div class="flex items-center gap-2">
-            <button type="button" onclick="startRestTimer(60)" class="px-3 py-2 rounded-xl bg-amber-500 text-slate-950 text-xs font-extrabold active:scale-95">60s</button>
-            <button type="button" onclick="startRestTimer(90)" class="px-3 py-2 rounded-xl bg-gray-800 hover:bg-gray-700 text-white text-xs font-bold active:scale-95">90s</button>
-            <button type="button" onclick="stopRestTimer()" class="px-3 py-2 rounded-xl bg-red-500/15 border border-red-500/30 text-red-400 text-xs font-bold active:scale-95">Stop</button>
-          </div>
-        </div>
-      </section>
-
-      <section id="post-gym-proof-card" class="card-dark rounded-2xl p-4 shadow-xl shadow-black/30 border-amber-500/40"></section>
-      <section id="workout-accordion" class="space-y-3"></section>
-    </main>
-
-    <!-- TAB 3: DIET -->
-    <main id="view-diet" class="tab-view space-y-4">
-      <section class="card-dark rounded-2xl p-4 shadow-xl shadow-black/30 space-y-2.5">
-        <div class="flex items-center justify-between">
-          <div>
-            <p class="text-[10px] font-bold uppercase tracking-wider text-amber-400">Khana &amp; Protein</p>
-            <h2 class="text-base font-extrabold text-white">Daily Protein Meter</h2>
-          </div>
-          <span class="text-sm font-extrabold text-amber-400 tabular-nums"><span id="diet-protein-total">0</span> / 120g</span>
-        </div>
-        <div class="h-3 rounded-full bg-gray-800 overflow-hidden">
-          <div id="diet-protein-bar" class="h-full bg-gradient-to-r from-amber-600 to-amber-400 transition-all duration-300" style="width:0%"></div>
-        </div>
-      </section>
-
-      <section id="diet-proof-cards" class="space-y-2.5"></section>
-
-      <section class="card-dark rounded-2xl p-4 shadow-xl shadow-black/30 space-y-2.5">
-        <div>
-          <h3 class="text-sm font-extrabold text-white">Aaj Kya Khaya? (Quick Tick)</h3>
-          <p class="text-[10px] text-gray-400">Sirf tick karo protein count karne ke liye</p>
-        </div>
-        <div id="diet-items-list" class="space-y-2"></div>
-      </section>
-
-      <section class="card-dark rounded-2xl p-4 shadow-xl shadow-black/30 space-y-3">
-        <div class="flex items-center justify-between">
-          <div>
-            <h3 class="text-sm font-extrabold text-white">Paani (Water Tracker)</h3>
-            <p class="text-[10px] text-gray-400">Goal: 4 Liter (Simple tap karke mark karo)</p>
-          </div>
-          <span class="text-xs font-extrabold text-sky-400 tabular-nums"><span id="diet-water-count">0</span> / 4 L</span>
-        </div>
-        <div id="water-grid" class="grid grid-cols-4 gap-2"></div>
-      </section>
-    </main>
-
-    <!-- TAB 4: MUSIC -->
-    <main id="view-music" class="tab-view space-y-4">
-      <section class="card-dark rounded-2xl p-4 shadow-xl shadow-black/30 space-y-3">
-        <div>
-          <p class="text-[10px] font-bold uppercase tracking-wider text-amber-400">Custom YouTube Queue</p>
-          <h2 class="text-base font-extrabold text-white">Add Song / Playlist</h2>
-        </div>
-        <form id="add-music-form" class="space-y-2.5">
-          <input id="music-title-input" type="text" required placeholder="Song ya Playlist ka naam..." class="w-full px-3 py-2.5 rounded-xl bg-[#0b0f19] border border-gray-700 focus:border-amber-500 focus:outline-none text-xs font-semibold text-white" />
-          <input id="music-url-input" type="url" required placeholder="YouTube Link paste karo..." class="w-full px-3 py-2.5 rounded-xl bg-[#0b0f19] border border-gray-700 focus:border-amber-500 focus:outline-none text-xs font-semibold text-white" />
-          <div class="flex items-center gap-2">
-            <select id="music-mood-select" class="flex-1 px-3 py-2.5 rounded-xl bg-[#0b0f19] border border-gray-700 focus:border-amber-500 focus:outline-none text-xs font-bold text-white">
-              <option value="Heavy Lift">Heavy Lift</option>
-              <option value="Motivation">Motivation</option>
-              <option value="Sad">Sad</option>
-              <option value="Masti">Masti</option>
-              <option value="Bhojpuri">Bhojpuri</option>
-            </select>
-            <button type="submit" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold active:scale-95 shrink-0">Add</button>
-          </div>
-        </form>
-      </section>
-
-      <section id="mood-pills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5"></section>
-      <section id="music-library-list" class="space-y-2.5"></section>
-    </main>
-  </div>
-
-  <!-- FIXED BOTTOM NAVIGATION BAR -->
-  <nav class="fixed bottom-0 inset-x-0 z-40 bg-[#111827]/95 backdrop-blur border-t border-gray-800">
-    <div class="max-w-lg mx-auto grid grid-cols-4 h-16">
-      <button type="button" data-tab="home" class="nav-btn flex flex-col items-center justify-center gap-1 text-amber-500 transition-colors">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z" /></svg>
-        <span class="text-[10px] font-bold">Home</span>
-      </button>
-      <button type="button" data-tab="workout" class="nav-btn flex flex-col items-center justify-center gap-1 text-gray-400 transition-colors">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.5 6.5h-2a1 1 0 00-1 1v9a1 1 0 001 1h2m11-11h2a1 1 0 011 1v9a1 1 0 01-1 1h-2M6.5 12h11" /></svg>
-        <span class="text-[10px] font-bold">Workout</span>
-      </button>
-      <button type="button" data-tab="diet" class="nav-btn flex flex-col items-center justify-center gap-1 text-gray-400 transition-colors">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3c-3 4-6 7.5-6 11a6 6 0 0012 0c0-3.5-3-7-6-11z" /></svg>
-        <span class="text-[10px] font-bold">Diet</span>
-      </button>
-      <button type="button" data-tab="music" class="nav-btn flex flex-col items-center justify-center gap-1 text-gray-400 transition-colors">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-2v13M9 19a2 2 0 11-4 0 2 2 0 014 0zm12-2a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
-        <span class="text-[10px] font-bold">Music</span>
-      </button>
+  <!-- BOTTOM NAVIGATION -->
+  <nav class="glass fixed bottom-0 left-0 right-0 z-40 border-t border-white/10">
+    <div class="max-w-md mx-auto grid grid-cols-4 gap-1.5 p-2">
+      <button onclick="switchTab('workout', this)" class="nav-btn active py-2 rounded-xl text-[11px] font-bold border border-white/10">Workout</button>
+      <button onclick="switchTab('diet', this)" class="nav-btn py-2 rounded-xl text-[11px] font-bold border border-white/10 text-gray-300">Diet</button>
+      <button onclick="switchTab('music', this)" class="nav-btn py-2 rounded-xl text-[11px] font-bold border border-white/10 text-gray-300">Music</button>
+      <button onclick="switchTab('tracker', this)" class="nav-btn py-2 rounded-xl text-[11px] font-bold border border-white/10 text-gray-300">90 Days</button>
     </div>
   </nav>
 
-  <!-- TRUE IN-APP LIVE CAMERA MODAL -->
-  <div id="camera-modal" class="fixed inset-0 z-50 bg-black hidden flex-col">
-    <div class="flex items-center justify-between px-4 py-3 bg-[#111827] border-b border-gray-800">
-      <div class="min-w-0">
-        <p class="text-[10px] font-bold uppercase tracking-wider text-amber-400">Live Camera Proof (No Gallery)</p>
-        <h3 id="camera-modal-title" class="text-sm font-extrabold text-white truncate">Proof Photo</h3>
-      </div>
-      <div class="flex items-center gap-2 shrink-0">
-        <button id="camera-flip-btn" type="button" class="px-3 py-1.5 rounded-xl bg-gray-800 text-gray-100 text-xs font-bold active:scale-95">Flip</button>
-        <button id="camera-cancel-btn" type="button" class="px-3 py-1.5 rounded-xl bg-red-500/20 border border-red-500/40 text-red-300 text-xs font-bold active:scale-95">Cancel</button>
-      </div>
-    </div>
-    <div class="relative flex-1 bg-black flex items-center justify-center overflow-hidden">
-      <video id="camera-video" autoplay playsinline muted class="w-full h-full object-cover"></video>
-      <div id="camera-live-overlay" class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-black/65 border border-amber-500/40 text-[10px] font-bold text-amber-400">LIVE</div>
-      <div id="camera-error-box" class="hidden absolute inset-0 bg-[#0b0f19]/95 flex flex-col items-center justify-center text-center p-6 space-y-3">
-        <div class="text-3xl">📷</div>
-        <h4 class="text-sm font-extrabold text-white">Camera Permission Nahi Mili</h4>
-        <p class="text-xs text-gray-300 leading-relaxed max-w-xs">Live camera sirf <strong>https:// (GitHub Pages)</strong> par aur camera permission dene ke baad khulta hai.</p>
-        <button id="camera-error-close-btn" type="button" class="px-4 py-2 rounded-xl bg-amber-500 text-slate-950 text-xs font-extrabold">Theek Hai</button>
-      </div>
-    </div>
-    <div class="p-4 bg-[#111827] border-t border-gray-800 flex items-center justify-center">
-      <button id="camera-shutter-btn" type="button" class="w-full max-w-xs py-3.5 rounded-2xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm shadow-lg shadow-amber-500/25 active:scale-95">PHOTO KHEENCHO 📸</button>
-    </div>
-  </div>
-
-  <!-- Photo Viewer Modal -->
-  <div id="photo-modal" class="fixed inset-0 z-50 bg-black/95 hidden flex-col items-center justify-center p-4">
-    <div class="w-full max-w-md space-y-3">
-      <div class="flex items-center justify-between gap-2">
-        <div class="min-w-0">
-          <p id="modal-photo-title" class="text-sm font-extrabold text-white truncate">Proof Photo</p>
-          <p id="modal-photo-meta" class="text-[11px] text-amber-400"></p>
-        </div>
-        <button id="modal-close-btn" type="button" class="px-3 py-1.5 rounded-xl bg-gray-800 text-gray-200 text-xs font-bold shrink-0">Close</button>
-      </div>
-      <img id="modal-photo-img" alt="Saved proof" class="w-full rounded-2xl border border-gray-700 object-contain max-h-[75vh]" />
-    </div>
-  </div>
-
-  <div id="toast-container" class="fixed top-4 right-4 left-4 max-w-sm mx-auto z-50 flex flex-col gap-2 pointer-events-none"></div>
-
   <script>
-    const DB_NAME = 'LuckyDarbarDB';
-    const DB_VERSION = 1;
-    const STORE_PHOTOS = 'photos';
-    let db = null;
-
-    function openDB() {
-      return new Promise((resolve, reject) => {
-        const req = indexedDB.open(DB_NAME, DB_VERSION);
-        req.onupgradeneeded = (e) => {
-          const database = e.target.result;
-          if (!database.objectStoreNames.contains(STORE_PHOTOS)) {
-            const store = database.createObjectStore(STORE_PHOTOS, { keyPath: 'id' });
-            store.createIndex('dateKey', 'dateKey', { unique: false });
-            store.createIndex('category', 'category', { unique: false });
-          }
-        };
-        req.onsuccess = (e) => { db = e.target.result; resolve(db); };
-        req.onerror = (e) => reject(e.target.error);
-      });
-    }
-
-    function idbSavePhoto(record) {
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(STORE_PHOTOS, 'readwrite');
-        tx.objectStore(STORE_PHOTOS).put(record);
-        tx.oncomplete = () => resolve(true);
-        tx.onerror = (e) => reject(e.target.error);
-      });
-    }
-
-    function idbGetAllPhotos() {
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(STORE_PHOTOS, 'readonly');
-        const req = tx.objectStore(STORE_PHOTOS).getAll();
-        req.onsuccess = () => resolve(req.result || []);
-        req.onerror = (e) => reject(e.target.error);
-      });
-    }
-
-    const LS = {
-      LOCKED_DATES: 'ld_locked_dates',
-      WEIGHT: 'ld_weight_current',
-      WEIGHT_HIST: 'ld_weight_history',
-      MUSIC: 'ld_music_queue',
-      EX_TICKS: 'ld_ex_ticks',
-      DIET_TICKS: 'ld_diet_ticks',
-      WATER_TICKS: 'ld_water_ticks',
-      BG_PHOTO: 'ld_bg_photo',
-    };
-
-    // Apply saved background wallpaper from localStorage
-    function applyBackgroundPhoto(dataUrl) {
-      const layer = document.getElementById('app-bg-layer');
-      const overlay = document.getElementById('app-bg-overlay');
-      if (!layer || !overlay) return;
-      if (dataUrl) {
-        layer.style.backgroundImage = `url("${dataUrl}")`;
-        overlay.style.background = 'linear-gradient(180deg, rgba(11, 15, 25, 0.72) 0%, rgba(11, 15, 25, 0.85) 100%)';
-      } else {
-        layer.style.backgroundImage = 'none';
-        overlay.style.background = 'transparent';
-      }
-    }
-
-    // Handle user choosing a custom background photo
-    document.getElementById('bg-photo-input')?.addEventListener('change', (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        const img = new Image();
-        img.onload = () => {
-          const maxW = 900;
-          const scale = Math.min(1, maxW / img.width);
-          const canvas = document.createElement('canvas');
-          canvas.width = Math.round(img.width * scale);
-          canvas.height = Math.round(img.height * scale);
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-          const compressed = canvas.toDataURL('image/jpeg', 0.72);
-          try {
-            localStorage.setItem(LS.BG_PHOTO, compressed);
-          } catch {
-            showToast('Photo bahut badi hai, chhoti photo try karo.', 'red');
-            return;
-          }
-          applyBackgroundPhoto(compressed);
-          showToast('Background Photo Lag Gayi! 🔥', 'emerald');
-        };
-        img.src = ev.target.result;
-      };
-      reader.readAsDataURL(file);
-      e.target.value = '';
+    // ---------- PWA INSTALL PROMPT ----------
+    let deferredPrompt;
+    const installBtn = document.getElementById('installAppBtn');
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      installBtn.classList.remove('hidden');
+    });
+    installBtn.addEventListener('click', async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      installBtn.classList.add('hidden');
     });
 
-    document.getElementById('bg-reset-btn')?.addEventListener('click', () => {
-      localStorage.removeItem(LS.BG_PHOTO);
-      applyBackgroundPhoto(null);
-      showToast('Default Dark Theme Wapas Aa Gaya.', 'amber');
-    });
+    // ---------- QUOTES ----------
+    const quotes = [
+      "मेहनत इतनी खामोशी से करो कि कामयाबी शोर मचा दे!",
+      "5:00 PM मतलब नो एक्सक्यूज़, सिर्फ़ रिजल्ट!",
+      "आज का दर्द, कल की सबसे बड़ी ताकत है।",
+      "हार तब नहीं होती जब तुम गिरते हो, हार तब होती है जब तुम रुक जाते हो।",
+      "धीरे-धीरे ही सही, पर हर दिन खुद से 1% बेहतर बनो।",
+      "जिम में बहाया गया पसीना कभी बेकार नहीं जाता!"
+    ];
+    document.getElementById('dailyQuote').textContent = `"${quotes[new Date().getDate() % quotes.length]}"`;
+    document.getElementById('workoutDate').valueAsDate = new Date();
 
-    const nowInit = new Date();
-    const TODAY_KEY = `${nowInit.getFullYear()}-${String(nowInit.getMonth() + 1).padStart(2, '0')}-${String(nowInit.getDate()).padStart(2, '0')}`;
-    const TODAY_DAY_INDEX = nowInit.getDay();
-
-    function loadLS(key, fallback) {
-      try {
-        const raw = localStorage.getItem(key);
-        return raw ? JSON.parse(raw) : fallback;
-      } catch {
-        return fallback;
-      }
-    }
-
-    function saveLS(key, value) {
-      try {
-        localStorage.setItem(key, JSON.stringify(value));
-      } catch {
-        showToast('Storage full ho gayi hai.', 'red');
-      }
-    }
-
-    function showToast(msg, color = 'amber') {
-      const container = document.getElementById('toast-container');
-      if (!container) return;
-      const palette = {
-        amber: 'bg-amber-500/15 border-amber-500/40 text-amber-300',
-        emerald: 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300',
-        red: 'bg-red-500/15 border-red-500/40 text-red-300',
-      };
-      const el = document.createElement('div');
-      el.className = `toast-item px-4 py-2.5 rounded-xl border backdrop-blur text-xs font-bold shadow-xl ${palette[color] || palette.amber}`;
-      el.textContent = msg;
-      container.appendChild(el);
-      setTimeout(() => {
-        el.style.opacity = '0';
-        el.style.transition = 'opacity 0.2s ease';
-        setTimeout(() => el.remove(), 220);
-      }, 2400);
-    }
-
-    function switchTab(tab) {
-      document.querySelectorAll('.tab-view').forEach((v) => v.classList.remove('active'));
-      const target = document.getElementById(`view-${tab}`);
-      if (target) target.classList.add('active');
-      document.querySelectorAll('.nav-btn').forEach((btn) => {
-        const isActive = btn.dataset.tab === tab;
-        btn.classList.toggle('text-amber-500', isActive);
-        btn.classList.toggle('text-gray-400', !isActive);
+    // ---------- TABS ----------
+    function switchTab(tab, btn) {
+      ['workout', 'diet', 'music', 'tracker'].forEach(t => {
+        document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab);
       });
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
     }
-    document.querySelectorAll('.nav-btn').forEach((btn) => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
 
-    function updateTimers() {
-      const now = new Date();
-      document.getElementById('live-clock').textContent = now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true }).toUpperCase();
-      document.getElementById('live-date').textContent = now.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
-      const target = new Date(now);
-      target.setHours(17, 0, 0, 0);
-      const diff = target - now;
-      const timerEl = document.getElementById('beast-timer-text');
-      const btnEl = document.getElementById('beast-action-btn');
-      if (diff <= 0) {
-        timerEl.textContent = 'GYM TIME LIVE';
-        timerEl.className = 'text-lg font-extrabold text-amber-400 mt-0.5';
-        btnEl.textContent = 'ENTER ARENA';
-        btnEl.className = 'px-4 py-2.5 rounded-xl bg-amber-500 text-slate-950 text-xs font-extrabold shadow-lg shadow-amber-500/30 animate-pulse active:scale-95 shrink-0';
-      } else {
-        const h = String(Math.floor(diff / 3600000)).padStart(2, '0');
-        const m = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
-        const s = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
-        timerEl.textContent = `${h}:${m}:${s}`;
-        timerEl.className = 'text-xl font-extrabold text-white tabular-nums mt-0.5';
-        btnEl.textContent = 'Aaj Ka Workout';
-        btnEl.className = 'px-4 py-2.5 rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-400 text-xs font-extrabold active:scale-95 shrink-0';
+    // ---------- WORKOUT LOG ----------
+    let workouts = JSON.parse(localStorage.getItem('ld_workouts') || '[]');
+    function fillQuickEx(val) {
+      if (val) document.getElementById('exName').value = val;
+    }
+    function addWorkout() {
+      const name = document.getElementById('exName').value.trim();
+      const weight = document.getElementById('exWeight').value.trim();
+      const reps = document.getElementById('exReps').value.trim();
+      const sets = document.getElementById('exSets').value.trim() || '1';
+      const note = document.getElementById('exNote').value.trim();
+      const date = document.getElementById('workoutDate').value;
+      if (!name || !weight || !reps) {
+        alert('Exercise name, weight aur reps bharna zaroori hai!');
+        return;
+      }
+      workouts.unshift({ name, weight, reps, sets, note, date, id: Date.now() });
+      localStorage.setItem('ld_workouts', JSON.stringify(workouts));
+      document.getElementById('exName').value = '';
+      document.getElementById('exWeight').value = '';
+      document.getElementById('exReps').value = '';
+      document.getElementById('exNote').value = '';
+      renderWorkouts();
+      updateTopStats();
+    }
+    function deleteWorkout(id) {
+      workouts = workouts.filter(w => w.id !== id);
+      localStorage.setItem('ld_workouts', JSON.stringify(workouts));
+      renderWorkouts();
+      updateTopStats();
+    }
+    function clearOldWorkouts() {
+      if (confirm('Kya saare workout logs delete karne hain?')) {
+        workouts = [];
+        localStorage.setItem('ld_workouts', '[]');
+        renderWorkouts();
+        updateTopStats();
       }
     }
+    function renderWorkouts() {
+      const el = document.getElementById('workoutList');
+      if (!workouts.length) {
+        el.innerHTML = '<p class="text-xs text-gray-400 text-center py-4">Abhi koi workout set save nahi hai.</p>';
+        return;
+      }
+      el.innerHTML = workouts.map(w => `
+        <div class="glass-soft rounded-xl p-3 flex items-start justify-between gap-2">
+          <div>
+            <p class="text-sm font-bold text-white">${w.name}</p>
+            <p class="text-xs text-violet-300 font-medium">${w.weight} kg × ${w.reps} reps • ${w.sets} set(s)</p>
+            <p class="text-[11px] text-gray-400">${w.date}${w.note ? ' • ' + w.note : ''}</p>
+          </div>
+          <button onclick="deleteWorkout(${w.id})" class="text-xs text-red-400 px-2 py-1 rounded hover:bg-red-500/20">✕</button>
+        </div>
+      `).join('');
+    }
 
-    let restInterval = null;
-    let restSeconds = 0;
-    function startRestTimer(sec) {
-      clearInterval(restInterval);
-      restSeconds = sec;
-      renderRestTimer();
-      restInterval = setInterval(() => {
-        restSeconds--;
-        renderRestTimer();
-        if (restSeconds <= 0) { clearInterval(restInterval); showToast('Rest Khatam! Agla Set Maaro!', 'emerald'); }
+    // ---------- REST TIMER ----------
+    let timerId = null;
+    let timerTotal = 90;
+    let timerLeft = 90;
+    function startTimer(sec) {
+      clearInterval(timerId);
+      timerTotal = sec;
+      timerLeft = sec;
+      tickTimer();
+      timerId = setInterval(() => {
+        timerLeft--;
+        if (timerLeft < 0) {
+          clearInterval(timerId);
+          document.getElementById('timerDisplay').textContent = 'GO!';
+          if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+          return;
+        }
+        tickTimer();
       }, 1000);
     }
-    function stopRestTimer() { clearInterval(restInterval); restSeconds = 0; renderRestTimer(); }
-    function renderRestTimer() {
-      const m = String(Math.floor(restSeconds / 60)).padStart(2, '0');
-      const s = String(restSeconds % 60).padStart(2, '0');
-      document.getElementById('rest-timer-display').textContent = `${m}:${s}`;
+    function tickTimer() {
+      const m = String(Math.floor(timerLeft / 60)).padStart(2, '0');
+      const s = String(timerLeft % 60).padStart(2, '0');
+      document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+      document.getElementById('timerBar').style.width = `${(timerLeft / timerTotal) * 100}%`;
+    }
+    function resetTimer() {
+      clearInterval(timerId);
+      timerLeft = 90;
+      timerTotal = 90;
+      document.getElementById('timerDisplay').textContent = '01:30';
+      document.getElementById('timerBar').style.width = '100%';
     }
 
-    const WORKOUT_SPLIT = [
-      { dayIndex: 1, day: 'Monday', title: 'Chest & Triceps', badge: 'Push Day', exercises: [{ name: 'Incline Dumbbell Press 30°', heavy: true }, { name: 'Flat Bench Press / Push-ups', heavy: false }, { name: 'Pec Deck Fly', heavy: false }, { name: 'Triceps Pushdown', heavy: false }, { name: 'Overhead Triceps Extension', heavy: false }] },
-      { dayIndex: 2, day: 'Tuesday', title: 'Back & Biceps', badge: 'Pull Day', exercises: [{ name: 'Lat Pulldown Wide Grip', heavy: true }, { name: 'Chest-Supported Upper Back Pull', heavy: false }, { name: 'Close-Grip V-Bar Pull-ups', heavy: false }, { name: 'Barbell/Dumbbell Bicep Curls', heavy: false }, { name: 'Hammer Curls', heavy: false }] },
-      { dayIndex: 3, day: 'Wednesday', title: 'Legs & Shoulders', badge: 'Power Day', exercises: [{ name: 'Squats / Leg Press', heavy: true }, { name: 'Glute Bridge', heavy: false }, { name: 'Calf Raises', heavy: false }, { name: 'Overhead Dumbbell Press', heavy: false }, { name: 'Lateral Raises & Face Pulls', heavy: false }] },
-      { dayIndex: 4, day: 'Thursday', title: 'Chest & Triceps', badge: 'Push Day', exercises: [{ name: 'Incline Dumbbell Press 30°', heavy: true }, { name: 'Flat Bench Press / Push-ups', heavy: false }, { name: 'Pec Deck Fly', heavy: false }, { name: 'Triceps Pushdown', heavy: false }, { name: 'Overhead Triceps Extension', heavy: false }] },
-      { dayIndex: 5, day: 'Friday', title: 'Back & Biceps', badge: 'Pull Day', exercises: [{ name: 'Lat Pulldown Wide Grip', heavy: true }, { name: 'Chest-Supported Upper Back Pull', heavy: false }, { name: 'Close-Grip V-Bar Pull-ups', heavy: false }, { name: 'Barbell/Dumbbell Bicep Curls', heavy: false }, { name: 'Hammer Curls', heavy: false }] },
-      { dayIndex: 6, day: 'Saturday', title: 'Legs & Shoulders', badge: 'Power Day', exercises: [{ name: 'Squats / Leg Press', heavy: true }, { name: 'Glute Bridge', heavy: false }, { name: 'Calf Raises', heavy: false }, { name: 'Overhead Dumbbell Press', heavy: false }, { name: 'Lateral Raises & Face Pulls', heavy: false }] },
-      { dayIndex: 0, day: 'Sunday', title: 'Rest & Recovery', badge: 'Recovery', exercises: [{ name: 'Light Walk / Stretching', heavy: false }] },
-    ];
-
-    const DIET_ITEMS = [
-      { id: 'diet_soybean', label: 'Soybean (50-63g)', protein: 26 },
-      { id: 'diet_chicken', label: 'Chicken (200g)', protein: 50 },
-      { id: 'diet_eggs_milk', label: 'Eggs / Milk', protein: 20 },
-      { id: 'diet_ghar_khana', label: 'Ghar Ka Khana (Dal/Chawal/Roti)', protein: 15 },
-    ];
-
-    let pendingCapture = null;
-    let allPhotosCache = [];
-    let cameraStream = null;
-    let currentFacingMode = 'environment';
-    let overlayTimer = null;
-
-    function stopCameraStream() {
-      if (cameraStream) { cameraStream.getTracks().forEach((t) => t.stop()); cameraStream = null; }
-      clearInterval(overlayTimer);
-      const video = document.getElementById('camera-video');
-      if (video) video.srcObject = null;
-    }
-
-    function closeCameraModal() {
-      stopCameraStream();
-      const modal = document.getElementById('camera-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-      pendingCapture = null;
-    }
-
-    async function startCameraStream() {
-      stopCameraStream();
-      const errorBox = document.getElementById('camera-error-box');
-      const shutterBtn = document.getElementById('camera-shutter-btn');
-      errorBox.classList.add('hidden');
-      shutterBtn.disabled = true;
-
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        errorBox.classList.remove('hidden');
-        return;
-      }
-
-      try {
-        cameraStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: currentFacingMode }, audio: false });
-        const video = document.getElementById('camera-video');
-        video.srcObject = cameraStream;
-        await video.play();
-        shutterBtn.disabled = false;
-        const updateOverlay = () => {
-          document.getElementById('camera-live-overlay').textContent = `LIVE • ${new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true })}`;
-        };
-        updateOverlay();
-        overlayTimer = setInterval(updateOverlay, 1000);
-      } catch {
-        errorBox.classList.remove('hidden');
-      }
-    }
-
-    function triggerCameraCapture(taskId, label, category) {
-      pendingCapture = { id: `${TODAY_KEY}_${taskId}`, taskId, label, category };
-      document.getElementById('camera-modal-title').textContent = label;
-      const modal = document.getElementById('camera-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      startCameraStream();
-    }
-
-    document.getElementById('camera-flip-btn').addEventListener('click', () => {
-      currentFacingMode = currentFacingMode === 'environment' ? 'user' : 'environment';
-      startCameraStream();
-    });
-    document.getElementById('camera-cancel-btn').addEventListener('click', closeCameraModal);
-    document.getElementById('camera-error-close-btn').addEventListener('click', closeCameraModal);
-
-    document.getElementById('camera-shutter-btn').addEventListener('click', async () => {
-      const video = document.getElementById('camera-video');
-      if (!video || !video.videoWidth || !pendingCapture) return;
-      const maxW = 540;
-      const scale = Math.min(1, maxW / video.videoWidth);
-      const w = Math.round(video.videoWidth * scale);
-      const h = Math.round(video.videoHeight * scale);
-      const canvas = document.createElement('canvas');
-      canvas.width = w;
-      canvas.height = h;
-      const ctx = canvas.getContext('2d');
-      ctx.drawImage(video, 0, 0, w, h);
-      const ts = new Date().toLocaleString('en-IN', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: true });
-      const weight = loadLS(LS.WEIGHT, 76);
-      ctx.fillStyle = 'rgba(0,0,0,0.65)';
-      ctx.fillRect(0, h - 42, w, 42);
-      ctx.fillStyle = '#f59e0b';
-      ctx.font = 'bold 12px Inter, sans-serif';
-      ctx.fillText(`LUCKY DARBAR • ${pendingCapture.category.toUpperCase()} • ${weight} kg`, 10, h - 24);
-      ctx.fillStyle = '#e5e7eb';
-      ctx.font = '11px Inter, sans-serif';
-      ctx.fillText(ts, 10, h - 8);
-      const dataUrl = canvas.toDataURL('image/jpeg', 0.65);
-      const record = { id: pendingCapture.id, taskId: pendingCapture.taskId, dateKey: TODAY_KEY, label: pendingCapture.label, category: pendingCapture.category, weight, ts, dataUrl, createdAt: Date.now() };
-      const savedLabel = pendingCapture.label;
-      closeCameraModal();
-      await idbSavePhoto(record);
-      await refreshAllDataAndUI();
-      showToast(`Live Proof Saved: ${savedLabel}`, 'emerald');
-    });
-
-    function getTodayPhotoMap() {
-      const map = {};
-      allPhotosCache.filter((p) => p.dateKey === TODAY_KEY).forEach((p) => { map[p.taskId] = p; });
-      return map;
-    }
-
-    function openPhotoModal(photo) {
-      document.getElementById('modal-photo-title').textContent = photo.label;
-      document.getElementById('modal-photo-meta').textContent = `${photo.category} • ${photo.weight} kg • ${photo.ts}`;
-      document.getElementById('modal-photo-img').src = photo.dataUrl;
-      document.getElementById('photo-modal').classList.remove('hidden');
-      document.getElementById('photo-modal').classList.add('flex');
-    }
-    document.getElementById('modal-close-btn').addEventListener('click', () => {
-      document.getElementById('photo-modal').classList.add('hidden');
-      document.getElementById('photo-modal').classList.remove('flex');
-    });
-
-    function renderWeightTracker() {
-      const current = loadLS(LS.WEIGHT, 76);
-      const hist = loadLS(LS.WEIGHT_HIST, [{ date: TODAY_KEY, weight: current }]);
-      document.getElementById('current-weight-display').textContent = current;
-      document.getElementById('weight-input').value = current;
-      const list = document.getElementById('weight-history-list');
-      list.innerHTML = '';
-      hist.slice(-6).reverse().forEach((item) => {
-        const chip = document.createElement('span');
-        chip.className = 'px-2.5 py-1 rounded-lg bg-[#0b0f19] border border-gray-800 text-[10px] font-semibold text-gray-300 shrink-0';
-        chip.textContent = `${item.date.slice(5)}: ${item.weight}kg`;
-        list.appendChild(chip);
-      });
-    }
-    document.getElementById('save-weight-btn').addEventListener('click', () => {
-      const val = parseFloat(document.getElementById('weight-input').value);
-      if (isNaN(val) || val < 30 || val > 200) return;
-      saveLS(LS.WEIGHT, val);
-      const hist = loadLS(LS.WEIGHT_HIST, []);
-      const idx = hist.findIndex((x) => x.date === TODAY_KEY);
-      if (idx >= 0) hist[idx].weight = val; else hist.push({ date: TODAY_KEY, weight: val });
-      saveLS(LS.WEIGHT_HIST, hist);
-      renderWeightTracker();
-      showToast(`Weight Saved: ${val} kg`, 'emerald');
-    });
-
-    let galleryFilter = 'All';
-    const GALLERY_CATS = ['All', 'Post-Gym', 'Creatine', 'Protein'];
-    function getTodayTicks(lsKey) { return loadLS(lsKey, {})[TODAY_KEY] || []; }
-    function toggleTodayTick(lsKey, id) {
-      const all = loadLS(lsKey, {});
-      const list = all[TODAY_KEY] || [];
-      const idx = list.indexOf(id);
-      if (idx >= 0) list.splice(idx, 1); else list.push(id);
-      all[TODAY_KEY] = list;
-      saveLS(lsKey, all);
-    }
-
-    function renderHomeStats() {
-      const lockedDates = loadLS(LS.LOCKED_DATES, []);
-      const todayLocked = lockedDates.includes(TODAY_KEY);
-      const todayMap = getTodayPhotoMap();
-      const postGymDone = todayMap['post_gym'] ? 1 : 0;
-      const creatineDone = todayMap['proof_creatine'] ? 1 : 0;
-      const proteinProofDone = todayMap['proof_protein'] ? 1 : 0;
-      const waterDone = getTodayTicks(LS.WATER_TICKS).length;
-      const dietTicks = getTodayTicks(LS.DIET_TICKS);
-      let protein = 0;
-      DIET_ITEMS.forEach((item) => { if (dietTicks.includes(item.id)) protein += item.protein; });
-
-      document.getElementById('home-day-num').textContent = Math.min(90, lockedDates.length + (todayLocked ? 0 : 1));
-      document.getElementById('stat-workout-text').textContent = `${postGymDone}/1`;
-      document.getElementById('stat-workout-bar').style.width = `${postGymDone * 100}%`;
-      document.getElementById('stat-creatine-text').textContent = `${creatineDone}/1`;
-      document.getElementById('stat-creatine-bar').style.width = `${creatineDone * 100}%`;
-      document.getElementById('stat-water-text').textContent = `${waterDone}/4 L`;
-      document.getElementById('stat-water-bar').style.width = `${(waterDone / 4) * 100}%`;
-      document.getElementById('stat-protein-text').textContent = `${protein}/120g`;
-      document.getElementById('stat-protein-bar').style.width = `${Math.min(100, (protein / 120) * 100)}%`;
-
-      const badge = document.getElementById('home-lock-badge');
-      const lockBtn = document.getElementById('lock-today-btn');
-      if (todayLocked) {
-        badge.textContent = 'Locked ✓';
-        badge.className = 'px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/35';
-        lockBtn.disabled = true;
-        lockBtn.textContent = 'Aaj Ka Din Locked ✓';
-      } else {
-        const ready = postGymDone === 1 && creatineDone === 1 && proteinProofDone === 1;
-        badge.textContent = ready ? 'Ready to Lock' : 'Pending';
-        badge.className = 'px-2.5 py-1 rounded-full text-[10px] font-bold bg-amber-500/15 text-amber-400 border border-amber-500/30';
-        lockBtn.disabled = !ready;
-        lockBtn.textContent = ready ? 'Aaj Ka Din Lock Karo ✓' : 'Post-Gym + Creatine + Protein Proof Lo';
-      }
-    }
-
-    document.getElementById('lock-today-btn').addEventListener('click', () => {
-      const locked = loadLS(LS.LOCKED_DATES, []);
-      if (!locked.includes(TODAY_KEY)) {
-        locked.push(TODAY_KEY);
-        saveLS(LS.LOCKED_DATES, locked);
-        renderHomeStats();
-        renderCalendar();
-        showToast('Aaj ka din permanently lock ho gaya!', 'emerald');
-      }
-    });
-
-    function renderGallery() {
-      const pills = document.getElementById('gallery-filter-pills');
-      pills.innerHTML = '';
-      GALLERY_CATS.forEach((cat) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.textContent = cat;
-        btn.className = `px-2.5 py-1 rounded-lg text-[10px] font-bold shrink-0 border ${galleryFilter === cat ? 'bg-amber-500 border-amber-500 text-slate-950' : 'bg-[#0b0f19] border-gray-800 text-gray-300'}`;
-        btn.addEventListener('click', () => { galleryFilter = cat; renderGallery(); });
-        pills.appendChild(btn);
-      });
-      const filtered = allPhotosCache.slice().sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)).filter((p) => galleryFilter === 'All' || p.category === galleryFilter);
-      document.getElementById('gallery-count-pill').textContent = `${allPhotosCache.length} Photos`;
-      const grid = document.getElementById('progress-gallery-grid');
-      grid.innerHTML = '';
-      if (!filtered.length) {
-        grid.innerHTML = `<div class="col-span-3 text-center py-6 text-[11px] text-gray-500">Abhi koi photo nahi hai. Camera se proof lo, yahan safe rahega.</div>`;
-        return;
-      }
-      filtered.forEach((photo) => {
-        const card = document.createElement('button');
-        card.type = 'button';
-        card.className = 'relative aspect-square rounded-xl overflow-hidden border border-gray-800 bg-[#0b0f19] active:scale-95 transition-transform';
-        card.innerHTML = `<img src="${photo.dataUrl}" alt="${photo.label}" class="w-full h-full object-cover" /><div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 to-transparent p-1.5 text-left"><div class="text-[9px] font-extrabold text-amber-400 truncate">${photo.category}</div><div class="text-[8px] text-gray-200 truncate">${photo.dateKey.slice(5)} • ${photo.weight}kg</div></div>`;
-        card.addEventListener('click', () => openPhotoModal(photo));
-        grid.appendChild(card);
-      });
-    }
-
-    function renderCalendar() {
-      const now = new Date();
-      const year = now.getFullYear();
-      const month = now.getMonth();
-      const todayDate = now.getDate();
-      document.getElementById('cal-month-label').textContent = now.toLocaleDateString('en-IN', { month: 'long', year: 'numeric' });
-      const locked = loadLS(LS.LOCKED_DATES, []);
-      document.getElementById('cal-locked-count').textContent = locked.length;
-      const firstDay = new Date(year, month, 1).getDay();
-      const totalDays = new Date(year, month + 1, 0).getDate();
-      const grid = document.getElementById('calendar-grid');
-      grid.innerHTML = '';
-      for (let i = 0; i < firstDay; i++) grid.appendChild(document.createElement('div'));
-      for (let d = 1; d <= totalDays; d++) {
-        const key = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-        const isLocked = locked.includes(key);
-        const isToday = d === todayDate;
-        const cell = document.createElement('button');
-        cell.type = 'button';
-        cell.className = `aspect-square rounded-lg flex items-center justify-center text-[11px] font-bold ${isLocked ? 'bg-amber-500 text-slate-950' : 'bg-[#0b0f19] text-gray-500 border border-gray-800'} ${isToday ? 'ring-2 ring-amber-500 ring-offset-1 ring-offset-[#111827] text-white' : ''}`;
-        cell.textContent = isLocked ? `${d}✓` : `${d}`;
-        cell.addEventListener('click', () => showToast('Sirf Aaj ka din camera proof se lock hoga.', 'amber'));
-        grid.appendChild(cell);
-      }
-    }
-
-    let openDay = TODAY_DAY_INDEX;
-    function renderWorkout() {
-      const todayMap = getTodayPhotoMap();
-      const postGymProof = todayMap['post_gym'];
-      const pgCard = document.getElementById('post-gym-proof-card');
-      if (postGymProof) {
-        pgCard.innerHTML = `<div class="flex items-center justify-between gap-3"><div class="flex items-center gap-3 min-w-0"><img src="${postGymProof.dataUrl}" alt="Post-Gym Proof" class="w-12 h-12 rounded-xl object-cover border border-emerald-500/50 cursor-pointer shrink-0" /><div class="min-w-0"><p class="text-[10px] font-bold uppercase text-emerald-400">Post-Gym Proof Saved ✓</p><h3 class="text-sm font-extrabold text-white truncate">Aaj Ka Gym Complete!</h3></div></div><button type="button" id="retake-post-gym-btn" class="px-3 py-2 rounded-xl bg-gray-800 text-gray-200 text-[10px] font-bold shrink-0">Retake</button></div>`;
-        pgCard.querySelector('img').addEventListener('click', () => openPhotoModal(postGymProof));
-        pgCard.querySelector('#retake-post-gym-btn').addEventListener('click', () => triggerCameraCapture('post_gym', 'Post-Gym Proof', 'Post-Gym'));
-      } else {
-        pgCard.innerHTML = `<div class="flex items-center justify-between gap-3"><div><p class="text-[10px] font-bold uppercase text-amber-400">Gym Ke Baad Sirf 1 Photo</p><h3 class="text-sm font-extrabold text-white">Post-Gym Proof (Live Camera)</h3></div><button type="button" id="take-post-gym-btn" class="px-3.5 py-2.5 rounded-xl bg-amber-500 text-slate-950 text-xs font-extrabold shrink-0 active:scale-95">Camera Kholo 📸</button></div>`;
-        pgCard.querySelector('#take-post-gym-btn').addEventListener('click', () => triggerCameraCapture('post_gym', 'Post-Gym Proof', 'Post-Gym'));
-      }
-
-      const exTicks = getTodayTicks(LS.EX_TICKS);
-      const box = document.getElementById('workout-accordion');
-      box.innerHTML = '';
-      WORKOUT_SPLIT.forEach((item) => {
-        const isToday = item.dayIndex === TODAY_DAY_INDEX;
-        const isOpen = item.dayIndex === openDay;
-        const card = document.createElement('div');
-        card.className = `card-dark rounded-2xl overflow-hidden ${isToday ? 'border-amber-500/50' : ''}`;
-        const header = document.createElement('button');
-        header.type = 'button';
-        header.className = 'w-full px-4 py-3.5 flex items-center justify-between text-left';
-        header.innerHTML = `<div><div class="flex items-center gap-2"><span class="px-2 py-0.5 rounded bg-amber-500/15 text-amber-400 text-[10px] font-bold uppercase">${item.badge}</span>${isToday ? '<span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 text-[10px] font-bold uppercase">Today</span>' : ''}</div><h3 class="text-sm font-bold text-white mt-1">${item.day}: <span class="text-amber-400">${item.title}</span></h3></div><svg class="w-5 h-5 text-gray-400 transition-transform ${isOpen ? 'rotate-180 text-amber-400' : ''}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>`;
-        const content = document.createElement('div');
-        content.className = `accordion-content ${isOpen ? 'open' : ''}`;
-        const inner = document.createElement('div');
-        inner.className = 'accordion-inner';
-        const list = document.createElement('div');
-        list.className = 'px-4 pb-4 pt-2 border-t border-gray-800 space-y-2';
-        item.exercises.forEach((ex, idx) => {
-          const exId = `ex_${idx}`;
-          const checked = isToday && exTicks.includes(exId);
-          const heavyTag = ex.heavy ? '<span class="px-1.5 py-0.5 rounded bg-red-500/15 text-red-400 border border-red-500/30 text-[9px] font-extrabold">HEAVY</span>' : '';
-          if (isToday) {
-            const label = document.createElement('label');
-            label.className = `p-3 rounded-xl border flex items-center gap-3 cursor-pointer ${checked ? 'bg-emerald-500/10 border-emerald-500/35' : 'bg-[#0b0f19] border-gray-800'}`;
-            label.innerHTML = `<input type="checkbox" ${checked ? 'checked' : ''} class="w-4 h-4 accent-amber-500 rounded" /><div class="flex flex-wrap items-center gap-1.5 min-w-0"><span class="text-xs font-semibold ${checked ? 'text-emerald-300 line-through' : 'text-gray-200'}">${ex.name}</span>${heavyTag}</div>`;
-            label.querySelector('input').addEventListener('change', () => { toggleTodayTick(LS.EX_TICKS, exId); renderWorkout(); });
-            list.appendChild(label);
-          } else {
-            const row = document.createElement('div');
-            row.className = 'flex items-center justify-between p-2.5 rounded-xl bg-[#0b0f19]/80 border border-gray-800/80 text-xs text-gray-300';
-            row.innerHTML = `<span>${ex.name}</span>${heavyTag}`;
-            list.appendChild(row);
-          }
-        });
-        inner.appendChild(list);
-        content.appendChild(inner);
-        header.addEventListener('click', () => { openDay = isOpen ? -1 : item.dayIndex; renderWorkout(); });
-        card.appendChild(header);
-        card.appendChild(content);
-        box.appendChild(card);
-      });
-    }
-
-    function renderDiet() {
-      const todayMap = getTodayPhotoMap();
-      const dietTicks = getTodayTicks(LS.DIET_TICKS);
-      const waterTicks = getTodayTicks(LS.WATER_TICKS);
-      let totalProtein = 0;
-      DIET_ITEMS.forEach((it) => { if (dietTicks.includes(it.id)) totalProtein += it.protein; });
-      document.getElementById('diet-protein-total').textContent = totalProtein;
-      document.getElementById('diet-protein-bar').style.width = `${Math.min(100, (totalProtein / 120) * 100)}%`;
-
-      const proofDefs = [
-        { id: 'proof_creatine', label: 'Creatine (5g)', sub: 'Daily Supplement Proof', cat: 'Creatine' },
-        { id: 'proof_protein', label: 'Aaj Ka Protein / Khana Proof', sub: '1 Live Photo (Soybean/Chicken/Eggs)', cat: 'Protein' },
-      ];
-      const proofBox = document.getElementById('diet-proof-cards');
-      proofBox.innerHTML = '';
-      proofDefs.forEach((pd) => {
-        const proof = todayMap[pd.id];
-        const card = document.createElement('div');
-        card.className = `card-dark rounded-2xl p-3.5 flex items-center justify-between gap-2.5 ${proof ? 'border-emerald-500/40' : 'border-amber-500/35'}`;
-        if (proof) {
-          card.innerHTML = `<div class="flex items-center gap-3 min-w-0"><img src="${proof.dataUrl}" alt="${pd.label}" class="w-11 h-11 rounded-lg object-cover border border-emerald-500/50 cursor-pointer shrink-0" /><div class="min-w-0"><div class="text-xs font-bold text-white truncate">${pd.label}</div><div class="text-[10px] text-emerald-400">Live Proof Saved ✓</div></div></div><button type="button" class="px-2.5 py-1.5 rounded-lg bg-gray-800 text-gray-200 text-[10px] font-bold shrink-0">Retake</button>`;
-          card.querySelector('img').addEventListener('click', () => openPhotoModal(proof));
-          card.querySelector('button').addEventListener('click', () => triggerCameraCapture(pd.id, pd.label, pd.cat));
-        } else {
-          card.innerHTML = `<div class="min-w-0"><div class="text-xs font-bold text-white">${pd.label}</div><div class="text-[10px] text-amber-400">${pd.sub}</div></div><button type="button" class="px-3 py-2 rounded-xl bg-amber-500 text-slate-950 text-[10px] font-extrabold shrink-0 active:scale-95">Camera Kholo 📸</button>`;
-          card.querySelector('button').addEventListener('click', () => triggerCameraCapture(pd.id, pd.label, pd.cat));
-        }
-        proofBox.appendChild(card);
-      });
-
-      const list = document.getElementById('diet-items-list');
-      list.innerHTML = '';
-      DIET_ITEMS.forEach((it) => {
-        const checked = dietTicks.includes(it.id);
-        const label = document.createElement('label');
-        label.className = `p-3 rounded-xl border flex items-center justify-between gap-2 cursor-pointer ${checked ? 'bg-emerald-500/10 border-emerald-500/35' : 'bg-[#0b0f19] border-gray-800'}`;
-        label.innerHTML = `<div class="flex items-center gap-3 min-w-0"><input type="checkbox" ${checked ? 'checked' : ''} class="w-4 h-4 accent-amber-500 rounded" /><span class="text-xs font-bold ${checked ? 'text-emerald-300' : 'text-white'} truncate">${it.label}</span></div><span class="text-[10px] font-extrabold text-amber-400 shrink-0">+${it.protein}g</span>`;
-        label.querySelector('input').addEventListener('change', () => { toggleTodayTick(LS.DIET_TICKS, it.id); renderDiet(); renderHomeStats(); });
-        list.appendChild(label);
-      });
-
-      const wGrid = document.getElementById('water-grid');
-      wGrid.innerHTML = '';
-      for (let i = 1; i <= 4; i++) {
-        const wId = `water_${i}`;
-        const done = waterTicks.includes(wId);
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = `py-3 rounded-xl border text-xs font-extrabold active:scale-95 ${done ? 'bg-sky-500 border-sky-400 text-slate-950' : 'bg-[#0b0f19] border-gray-800 text-gray-300'}`;
-        btn.textContent = done ? `${i}L ✓` : `${i}L`;
-        btn.addEventListener('click', () => { toggleTodayTick(LS.WATER_TICKS, wId); renderDiet(); renderHomeStats(); });
-        wGrid.appendChild(btn);
-      }
-      document.getElementById('diet-water-count').textContent = waterTicks.length;
-    }
-
-    document.getElementById('make-poster-btn').addEventListener('click', () => {
-      const canvas = document.createElement('canvas');
-      canvas.width = 1080;
-      canvas.height = 1920;
-      const ctx = canvas.getContext('2d');
-      ctx.fillStyle = '#0b0f19';
-      ctx.fillRect(0, 0, 1080, 1920);
-      ctx.strokeStyle = '#f59e0b';
-      ctx.lineWidth = 10;
-      ctx.strokeRect(40, 40, 1000, 1840);
-      ctx.fillStyle = '#f59e0b';
-      ctx.font = 'bold 76px Inter, sans-serif';
-      ctx.fillText('LUCKY DARBAR', 110, 180);
-      ctx.fillStyle = '#e5e7eb';
-      ctx.font = 'bold 42px Inter, sans-serif';
-      const locked = loadLS(LS.LOCKED_DATES, []).length;
-      const weight = loadLS(LS.WEIGHT, 76);
-      ctx.fillText(`Day ${Math.min(90, locked + 1)} / 90  •  ${weight} kg`, 110, 260);
-      ctx.fillStyle = '#9ca3af';
-      ctx.font = '32px Inter, sans-serif';
-      ctx.fillText(new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }), 110, 320);
-
-      const waterDone = getTodayTicks(LS.WATER_TICKS).length;
-      const dietTicks = getTodayTicks(LS.DIET_TICKS);
-      let protein = 0;
-      DIET_ITEMS.forEach((it) => { if (dietTicks.includes(it.id)) protein += it.protein; });
-      ctx.fillStyle = '#111827';
-      ctx.fillRect(100, 400, 880, 200);
-      ctx.fillStyle = '#f59e0b';
-      ctx.font = 'bold 40px Inter, sans-serif';
-      ctx.fillText(`Protein: ${protein}g / 120g   •   Paani: ${waterDone}L / 4L`, 140, 515);
-
-      const a = document.createElement('a');
-      a.href = canvas.toDataURL('image/png');
-      a.download = `LuckyDarbar-Story-${TODAY_KEY}.png`;
-      a.click();
-      showToast('Story Poster Download Ho Gaya!', 'emerald');
-    });
-
-    document.getElementById('backup-btn').addEventListener('click', () => {
-      const backup = {
-        app: 'Lucky Darbar',
-        exportedAt: new Date().toISOString(),
-        lockedDates: loadLS(LS.LOCKED_DATES, []),
-        weight: loadLS(LS.WEIGHT, 76),
-        weightHistory: loadLS(LS.WEIGHT_HIST, []),
-        musicQueue: loadLS(LS.MUSIC, []),
-        photoCount: allPhotosCache.length,
-        photoReferences: allPhotosCache.map(({ id, dateKey, label, category, weight, ts }) => ({ id, dateKey, label, category, weight, ts })),
+    // ---------- SELFIE CHECK-IN ----------
+    function saveSelfie(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        try { localStorage.setItem('ld_selfie_img_' + todayKey(), ev.target.result); } catch (_) {}
+        showSelfie(ev.target.result);
       };
-      const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `LuckyDarbar-Backup-${TODAY_KEY}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast('Backup JSON Saved! Drive pe upload kar lo.', 'emerald');
-    });
-
-    const MOODS = ['All', 'Heavy Lift', 'Motivation', 'Sad', 'Masti', 'Bhojpuri'];
-    let selectedMood = 'All';
-    function getMusicQueue() {
-      return loadLS(LS.MUSIC, [{ id: 'default-playlist', title: 'Lucky Gym Playlist', url: 'https://youtube.com/playlist?list=PLeSBLQQMsgIY', mood: 'Heavy Lift' }]);
+      reader.readAsDataURL(file);
     }
-    function renderMusic() {
-      const pills = document.getElementById('mood-pills');
-      pills.innerHTML = '';
-      MOODS.forEach((m) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.textContent = m;
-        btn.className = `px-3.5 py-2 rounded-xl text-xs font-bold shrink-0 border ${selectedMood === m ? 'bg-amber-500 border-amber-500 text-slate-950' : 'bg-[#111827] border-gray-800 text-gray-300'}`;
-        btn.addEventListener('click', () => { selectedMood = m; renderMusic(); });
-        pills.appendChild(btn);
-      });
-      const all = getMusicQueue();
-      const filtered = selectedMood === 'All' ? all : all.filter((x) => x.mood === selectedMood);
-      const list = document.getElementById('music-library-list');
-      list.innerHTML = '';
-      if (!filtered.length) { list.innerHTML = `<div class="card-dark rounded-2xl p-6 text-center text-xs text-gray-400">Is mood me abhi koi song nahi hai.</div>`; return; }
-      filtered.forEach((item) => {
-        const realIdx = all.findIndex((x) => x.id === item.id);
-        const card = document.createElement('div');
-        card.className = 'card-dark rounded-2xl p-3.5 space-y-2.5';
-        card.innerHTML = `<div><span class="px-2 py-0.5 rounded bg-amber-500/15 text-amber-400 text-[10px] font-bold uppercase">${item.mood}</span><h4 class="text-sm font-bold text-white truncate mt-1">${item.title}</h4></div><div class="flex items-center gap-2"><a href="${item.url}" target="_blank" rel="noopener noreferrer" class="flex-1 py-2 rounded-xl bg-amber-500 text-slate-950 text-xs font-extrabold text-center">Play / Open</a><button type="button" data-top="1" class="py-2 px-3 rounded-xl bg-gray-800 text-gray-200 text-xs font-bold">Top Pe Laao ↑</button><button type="button" data-rem="1" class="py-2 px-3 rounded-xl bg-red-500/10 border border-red-500/30 text-red-400 text-xs font-bold">Remove ✕</button></div>`;
-        card.querySelector('[data-top]').addEventListener('click', () => {
-          const q = getMusicQueue();
-          if (realIdx > 0) { const [moved] = q.splice(realIdx, 1); q.unshift(moved); saveLS(LS.MUSIC, q); renderMusic(); showToast('Song top pe aa gaya!'); }
-        });
-        card.querySelector('[data-rem]').addEventListener('click', () => {
-          saveLS(LS.MUSIC, getMusicQueue().filter((x) => x.id !== item.id));
-          renderMusic();
-          showToast('Song removed', 'red');
-        });
-        list.appendChild(card);
-      });
+    function showSelfie(src) {
+      const img = document.getElementById('selfiePreview');
+      img.src = src;
+      img.classList.remove('hidden');
+      const badge = document.getElementById('selfieBadge');
+      badge.textContent = 'Verified ✓';
+      badge.className = 'text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/30 text-emerald-300 font-bold';
     }
-    document.getElementById('add-music-form').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const title = document.getElementById('music-title-input').value.trim();
-      const url = document.getElementById('music-url-input').value.trim();
-      const mood = document.getElementById('music-mood-select').value;
-      if (!title || !url) return;
-      const q = getMusicQueue();
-      q.unshift({ id: `yt-${Date.now()}`, title, url, mood });
-      saveLS(LS.MUSIC, q);
-      document.getElementById('music-title-input').value = '';
-      document.getElementById('music-url-input').value = '';
-      renderMusic();
-      showToast(`Added: ${title}`, 'emerald');
-    });
+    function todayKey() {
+      return new Date().toISOString().split('T')[0];
+    }
+    const savedTodaySelfie = localStorage.getItem('ld_selfie_img_' + todayKey());
+    if (savedTodaySelfie) showSelfie(savedTodaySelfie);
 
-    async function refreshAllDataAndUI() {
-      allPhotosCache = await idbGetAllPhotos();
-      renderHomeStats();
-      renderWeightTracker();
-      renderGallery();
-      renderCalendar();
-      renderWorkout();
+    // ---------- DIET & WATER ----------
+    const defaultMeals = [
+      '4 Whole Eggs (Post-Workout)',
+      '50-60g Boiled Soybean Bhurji',
+      'Besan Chilla + Peanuts (मूंगफली)',
+      'Paneer / Boiled Moong',
+      'Milk + Banana / Sweet Potato',
+      'Puffed Rice (मुड़ी) / Flattened Rice (चूड़ा)',
+      'Home Dinner (Dal / Chicken / Egg Curry)',
+      'Pre-workout Hydration + Creatine/Coffee'
+    ];
+    let customMeals = JSON.parse(localStorage.getItem('ld_custom_meals') || '[]');
+    let dietChecks = JSON.parse(localStorage.getItem('ld_diet_' + todayKey()) || '{}');
+    let waterCount = parseInt(localStorage.getItem('ld_water_' + todayKey()) || '0', 10);
+
+    function allMeals() { return [...defaultMeals, ...customMeals]; }
+    function toggleDiet(i) {
+      dietChecks[i] = !dietChecks[i];
+      localStorage.setItem('ld_diet_' + todayKey(), JSON.stringify(dietChecks));
       renderDiet();
-      renderMusic();
+      updateTopStats();
+    }
+    function addCustomMeal() {
+      const val = document.getElementById('customMealInput').value.trim();
+      if (!val) return;
+      customMeals.push(val);
+      localStorage.setItem('ld_custom_meals', JSON.stringify(customMeals));
+      document.getElementById('customMealInput').value = '';
+      renderDiet();
+      updateTopStats();
+    }
+    function renderDiet() {
+      const list = allMeals();
+      const done = list.filter((_, i) => dietChecks[i]).length;
+      const pct = list.length ? Math.round((done / list.length) * 100) : 0;
+      document.getElementById('dietProgressText').textContent = `${done}/${list.length} Done`;
+      document.getElementById('dietProgressBar').style.width = `${pct}%`;
+      document.getElementById('dietList').innerHTML = list.map((m, i) => `
+        <label class="glass-soft rounded-xl px-3 py-2.5 flex items-center gap-3 cursor-pointer">
+          <input type="checkbox" ${dietChecks[i] ? 'checked' : ''} onchange="toggleDiet(${i})" class="w-4 h-4 accent-emerald-500" />
+          <span class="text-xs ${dietChecks[i] ? 'line-through text-gray-400' : 'text-gray-100'}">${m}</span>
+        </label>
+      `).join('');
+      document.getElementById('waterCountText').textContent = `${waterCount} / 8 Glass`;
+    }
+    function updateWater(delta) {
+      waterCount = Math.max(0, Math.min(16, waterCount + delta));
+      localStorage.setItem('ld_water_' + todayKey(), String(waterCount));
+      document.getElementById('waterCountText').textContent = `${waterCount} / 8 Glass`;
     }
 
-    window.addEventListener('DOMContentLoaded', async () => {
-      applyBackgroundPhoto(localStorage.getItem(LS.BG_PHOTO));
-      updateTimers();
-      setInterval(updateTimers, 1000);
-      await openDB();
-      await refreshAllDataAndUI();
-
-      // Register an inline Service Worker via Blob URL so PWA installability works smoothly on HTTPS
-      if ('serviceWorker' in navigator && location.protocol === 'https:') {
-        try {
-          const swCode = `
-            self.addEventListener('install', (e) => self.skipWaiting());
-            self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
-            self.addEventListener('fetch', (e) => { e.respondWith(fetch(e.request).catch(() => caches.match(e.request))); });
-          `;
-          const blob = new Blob([swCode], { type: 'application/javascript' });
-          navigator.serviceWorker.register(URL.createObjectURL(blob)).catch(() => {});
-        } catch {}
+    // ---------- MUSIC ----------
+    let songs = JSON.parse(localStorage.getItem('ld_songs') || '[]');
+    function extractYTId(url) {
+      const m = url.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([a-zA-Z0-9_-]{11})/);
+      return m ? m[1] : null;
+    }
+    function addSong() {
+      const title = document.getElementById('songTitle').value.trim() || 'Gym Track';
+      const url = document.getElementById('songUrl').value.trim();
+      const id = extractYTId(url);
+      if (!id) return alert('Sahi YouTube video link paste karein!');
+      songs.unshift({ title, id, key: Date.now() });
+      localStorage.setItem('ld_songs', JSON.stringify(songs));
+      document.getElementById('songTitle').value = '';
+      document.getElementById('songUrl').value = '';
+      renderSongs();
+    }
+    function playSong(id, title) {
+      document.getElementById('playerContainer').classList.remove('hidden');
+      document.getElementById('nowPlayingTitle').textContent = '▶ Playing: ' + title;
+      document.getElementById('ytPlayer').src = `https://www.youtube.com/embed/${id}?autoplay=1&rel=0`;
+    }
+    function deleteSong(key) {
+      songs = songs.filter(s => s.key !== key);
+      localStorage.setItem('ld_songs', JSON.stringify(songs));
+      renderSongs();
+    }
+    function renderSongs() {
+      const el = document.getElementById('songList');
+      if (!songs.length) {
+        el.innerHTML = '<p class="text-xs text-gray-400 text-center py-3">Abhi koi song add nahi hai.</p>';
+        return;
       }
-    });
+      el.innerHTML = songs.map(s => `
+        <div class="glass-soft rounded-xl px-3 py-2 flex items-center justify-between gap-2">
+          <button onclick="playSong('${s.id}', '${s.title.replace(/'/g, '')}')" class="text-left text-xs font-semibold text-violet-300 flex-1">
+            ▶ ${s.title}
+          </button>
+          <button onclick="deleteSong(${s.key})" class="text-xs text-red-400 px-2">✕</button>
+        </div>
+      `).join('');
+    }
+
+    // ---------- 90-DAY GRID ----------
+    let completedDays = JSON.parse(localStorage.getItem('ld_90days') || '[]');
+    function toggleDay(day) {
+      if (completedDays.includes(day)) {
+        completedDays = completedDays.filter(d => d !== day);
+      } else {
+        completedDays.push(day);
+      }
+      localStorage.setItem('ld_90days', JSON.stringify(completedDays));
+      render90Days();
+      updateTopStats();
+    }
+    function render90Days() {
+      document.getElementById('gridDoneCount').textContent = `${completedDays.length} / 90`;
+      let html = '';
+      for (let d = 1; d <= 90; d++) {
+        const done = completedDays.includes(d) ? 'done' : '';
+        html += `<button onclick="toggleDay(${d})" class="day-cell ${done} glass-soft rounded-lg py-2 text-xs font-bold transition">${d}</button>`;
+      }
+      document.getElementById('ninetyDayGrid').innerHTML = html;
+    }
+
+    // ---------- TOP STATS & BACKUP ----------
+    function updateTopStats() {
+      const totalSets = workouts.reduce((sum, w) => sum + (parseInt(w.sets, 10) || 1), 0);
+      const list = allMeals();
+      const doneDiet = list.filter((_, i) => dietChecks[i]).length;
+      const pct = list.length ? Math.round((doneDiet / list.length) * 100) : 0;
+      document.getElementById('statTotalSets').textContent = totalSets;
+      document.getElementById('statDietPct').textContent = pct + '%';
+      document.getElementById('statDaysDone').textContent = completedDays.length;
+      document.getElementById('headerStreak').textContent = `Day ${Math.min(90, completedDays.length + 1)}/90`;
+    }
+
+    function exportData() {
+      const data = { workouts, customMeals, completedDays, songs };
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'lucky-darbar-backup.json';
+      a.click();
+    }
+    function resetAllData() {
+      if (confirm('Saara saved data (workouts, diet, 90-day grid) delete ho jayega. Pakka?')) {
+        localStorage.clear();
+        location.reload();
+      }
+    }
+
+    // INIT
+    renderWorkouts();
+    renderDiet();
+    renderSongs();
+    render90Days();
+    updateTopStats();
   </script>
 </body>
 </html>
-``` 
+
