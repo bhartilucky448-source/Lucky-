@@ -1,8 +1,18 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0b0f19" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Lucky Darbar" />
+  <!-- Crazy Gold Crown + Dumbbell App Icon for Home Screen & PWA -->
+  <link rel="icon" type="image/svg+xml" href='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 512 512%22%3E%3Cdefs%3E%3ClinearGradient id=%22bg%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%25%22 stop-color=%22%23111827%22/%3E%3Cstop offset=%22100%25%22 stop-color=%22%230b0f19%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22gold%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%25%22 stop-color=%22%23fde047%22/%3E%3Cstop offset=%2250%25%22 stop-color=%22%23f59e0b%22/%3E%3Cstop offset=%22100%25%22 stop-color=%22%23ea580c%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%22512%22 height=%22512%22 rx=%22112%22 fill=%22url(%23bg)%22 stroke=%22url(%23gold)%22 stroke-width=%2218%22/%3E%3Ccircle cx=%22256%22 cy=%22256%22 r=%22195%22 fill=%22none%22 stroke=%22%23f59e0b%22 stroke-opacity=%220.22%22 stroke-width=%226%22 stroke-dasharray=%2218 14%22/%3E%3Cpath d=%22M165 180 L195 112 L256 156 L317 112 L347 180 Z%22 fill=%22url(%23gold)%22/%3E%3Crect x=%2298%22 y=%22238%22 width=%22316%22 height=%2228%22 rx=%2214%22 fill=%22url(%23gold)%22/%3E%3Crect x=%22126%22 y=%22194%22 width=%2244%22 height=%22116%22 rx=%2216%22 fill=%22%23f59e0b%22/%3E%3Crect x=%22342%22 y=%22194%22 width=%2244%22 height=%22116%22 rx=%2216%22 fill=%22%23f59e0b%22/%3E%3Crect x=%2286%22 y=%22214%22 width=%2228%22 height=%2276%22 rx=%2212%22 fill=%22%23fbbf24%22/%3E%3Crect x=%22398%22 y=%22214%22 width=%2228%22 height=%2276%22 rx=%2212%22 fill=%22%23fbbf24%22/%3E%3Ctext x=%22256%22 y=%22388%22 text-anchor=%22middle%22 font-family=%22Arial,sans-serif%22 font-size=%2284%22 font-weight=%22900%22 fill=%22url(%23gold)%22 letter-spacing=%226%22%3ELD%3C/text%3E%3Ctext x=%22256%22 y=%22432%22 text-anchor=%22middle%22 font-family=%22Arial,sans-serif%22 font-size=%2230%22 font-weight=%22800%22 fill=%22%23e5e7eb%22 letter-spacing=%225%22%3E90 DAYS%3C/text%3E%3C/svg%3E' />
+  <link rel="apple-touch-icon" href='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 512 512%22%3E%3Cdefs%3E%3ClinearGradient id=%22bg%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%25%22 stop-color=%22%23111827%22/%3E%3Cstop offset=%22100%25%22 stop-color=%22%230b0f19%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22gold%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%25%22 stop-color=%22%23fde047%22/%3E%3Cstop offset=%2250%25%22 stop-color=%22%23f59e0b%22/%3E%3Cstop offset=%22100%25%22 stop-color=%22%23ea580c%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%22512%22 height=%22512%22 rx=%22112%22 fill=%22url(%23bg)%22 stroke=%22url(%23gold)%22 stroke-width=%2218%22/%3E%3Cpath d=%22M165 180 L195 112 L256 156 L317 112 L347 180 Z%22 fill=%22url(%23gold)%22/%3E%3Crect x=%2298%22 y=%22238%22 width=%22316%22 height=%2228%22 rx=%2214%22 fill=%22url(%23gold)%22/%3E%3Crect x=%22126%22 y=%22194%22 width=%2244%22 height=%22116%22 rx=%2216%22 fill=%22%23f59e0b%22/%3E%3Crect x=%22342%22 y=%22194%22 width=%2244%22 height=%22116%22 rx=%2216%22 fill=%22%23f59e0b%22/%3E%3Crect x=%2286%22 y=%22214%22 width=%2228%22 height=%2276%22 rx=%2212%22 fill=%22%23fbbf24%22/%3E%3Crect x=%22398%22 y=%22214%22 width=%2228%22 height=%2276%22 rx=%2212%22 fill=%22%23fbbf24%22/%3E%3Ctext x=%22256%22 y=%22388%22 text-anchor=%22middle%22 font-family=%22Arial,sans-serif%22 font-size=%2284%22 font-weight=%22900%22 fill=%22url(%23gold)%22 letter-spacing=%226%22%3ELD%3C/text%3E%3Ctext x=%22256%22 y=%22432%22 text-anchor=%22middle%22 font-family=%22Arial,sans-serif%22 font-size=%2230%22 font-weight=%22800%22 fill=%22%23e5e7eb%22 letter-spacing=%225%22%3E90 DAYS%3C/text%3E%3C/svg%3E' />
+  <link rel="manifest" href='data:application/manifest+json,{"name":"Lucky Darbar • 90-Day Tracker","short_name":"Lucky Darbar","start_url":".","scope":".","display":"standalone","orientation":"portrait","background_color":"#0b0f19","theme_color":"#f59e0b","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 512 512%27%3E%3Cdefs%3E%3ClinearGradient id=%27bg%27 x1=%270%27 y1=%270%27 x2=%271%27 y2=%271%27%3E%3Cstop offset=%270%25%27 stop-color=%27%23111827%27/%3E%3Cstop offset=%27100%25%27 stop-color=%27%230b0f19%27/%3E%3C/linearGradient%3E%3ClinearGradient id=%27gold%27 x1=%270%27 y1=%270%27 x2=%271%27 y2=%271%27%3E%3Cstop offset=%270%25%27 stop-color=%27%23fde047%27/%3E%3Cstop offset=%2750%25%27 stop-color=%27%23f59e0b%27/%3E%3Cstop offset=%27100%25%27 stop-color=%27%23ea580c%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%27512%27 height=%27512%27 rx=%27112%27 fill=%27url(%23bg)%27 stroke=%27url(%23gold)%27 stroke-width=%2718%27/%3E%3Cpath d=%27M165 180 L195 112 L256 156 L317 112 L347 180 Z%27 fill=%27url(%23gold)%27/%3E%3Crect x=%2798%27 y=%27238%27 width=%27316%27 height=%2728%27 rx=%2714%27 fill=%27url(%23gold)%27/%3E%3Crect x=%27126%27 y=%27194%27 width=%2744%27 height=%27116%27 rx=%2716%27 fill=%27%23f59e0b%27/%3E%3Crect x=%27342%27 y=%27194%27 width=%2744%27 height=%27116%27 rx=%2716%27 fill=%27%23f59e0b%27/%3E%3Crect x=%2786%27 y=%27214%27 width=%2728%27 height=%2776%27 rx=%2712%27 fill=%27%23fbbf24%27/%3E%3Crect x=%27398%27 y=%27214%27 width=%2728%27 height=%2776%27 rx=%2712%27 fill=%27%23fbbf24%27/%3E%3Ctext x=%27256%27 y=%27388%27 text-anchor=%27middle%27 font-family=%27Arial,sans-serif%27 font-size=%2784%27 font-weight=%27900%27 fill=%27url(%23gold)%27 letter-spacing=%276%27%3ELD%3C/text%3E%3Ctext x=%27256%27 y=%27432%27 text-anchor=%27middle%27 font-family=%27Arial,sans-serif%27 font-size=%2730%27 font-weight=%27800%27 fill=%27%23e5e7eb%27 letter-spacing=%275%27%3E90 DAYS%3C/text%3E%3C/svg%3E","sizes":"192x192 512x512","type":"image/svg+xml","purpose":"any maskable"}]}' />
   <title>Lucky Darbar • 90-Day Tracker</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1095,7 +1105,21 @@
       setInterval(updateTimers, 1000);
       await openDB();
       await refreshAllDataAndUI();
+
+      // Register an inline Service Worker via Blob URL so PWA installability works smoothly on HTTPS
+      if ('serviceWorker' in navigator && location.protocol === 'https:') {
+        try {
+          const swCode = `
+            self.addEventListener('install', (e) => self.skipWaiting());
+            self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
+            self.addEventListener('fetch', (e) => { e.respondWith(fetch(e.request).catch(() => caches.match(e.request))); });
+          `;
+          const blob = new Blob([swCode], { type: 'application/javascript' });
+          navigator.serviceWorker.register(URL.createObjectURL(blob)).catch(() => {});
+        } catch {}
+      }
     });
   </script>
 </body>
 </html>
+``` 
